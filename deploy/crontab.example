@@ -1,0 +1,22 @@
+# Scheduled jobs for the channel server. Install with:  deploy/install_cron.sh
+# Times are the server clock: set it once with  sudo timedatectl set-timezone <Your/Timezone>  (then: sudo systemctl restart cron)
+# Every job goes through run_job.sh, which emails you if it fails.
+R=__ROOT__
+
+# Read your email answers (APPROVE / CHANGES / REJECT) every 5 minutes
+*/5 * * * *   $R/deploy/run_job.sh approvals --timeout 1 -- $R/.venv/bin/python $R/deploy/approval.py poll
+
+# The workflow itself: acts on your answers, continues unfinished work, starts a new video on MAKE days.
+# Runs every 2 hours; a run that is still going is not started twice.
+10 */2 * * *  $R/deploy/run_job.sh workflow --timeout 10 -- $R/deploy/run_agent.sh
+
+# FEEDBACK: the channel's public numbers, every 6 hours
+40 */6 * * *  $R/deploy/run_job.sh kpis --timeout 1 -- $R/.venv/bin/python $R/pipeline.py run kpis
+
+# Daily: YouTube policy pages, server health, and a reminder if an approval has waited a day
+15 6 * * *    $R/deploy/run_job.sh policy --timeout 1 -- $R/.venv/bin/python $R/pipeline.py run policy
+30 8 * * *    $R/deploy/run_job.sh health --timeout 1 -- $R/deploy/health_check.sh
+0 9 * * *     $R/deploy/run_job.sh remind --timeout 1 -- $R/.venv/bin/python $R/deploy/approval.py remind
+
+# Weekly: delete job logs older than 30 days
+0 4 * * 1     find $R/logs/cron -name '*.log' -mtime +30 -delete
