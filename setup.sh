@@ -1,7 +1,7 @@
 #!/bin/bash
 # One-time installer. Everything stays inside this folder except:
 #   - uv (a small Python manager) in ~/.local/bin, if it is missing
-#   - ffmpeg via Homebrew, ONLY if missing and only when you answer yes
+#   - ffmpeg (Homebrew on a Mac, the system package manager on Linux), ONLY if missing and only with FFMPEG_AUTO=1
 # Safe to run again: it skips what is already done.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -14,6 +14,18 @@ if ! command -v ffmpeg >/dev/null; then
     brew install ffmpeg
   elif command -v brew >/dev/null; then
     echo "ffmpeg is missing. It is a system-wide install: run 'brew install ffmpeg' (or re-run with FFMPEG_AUTO=1 ./setup.sh)."; exit 2
+  elif [ "$(uname -s)" = "Linux" ]; then
+    if command -v apt-get >/dev/null; then HOW="sudo apt-get update && sudo apt-get install -y ffmpeg"
+    elif command -v dnf >/dev/null; then HOW="sudo dnf install -y ffmpeg"
+    elif command -v pacman >/dev/null; then HOW="sudo pacman -S --noconfirm ffmpeg"
+    else HOW=""; fi
+    if [ -n "$HOW" ] && [ "${FFMPEG_AUTO:-0}" = "1" ]; then
+      bash -c "$HOW"
+    elif [ -n "$HOW" ]; then
+      echo "ffmpeg is missing. It is a system-wide install: run '$HOW' (or re-run with FFMPEG_AUTO=1 ./setup.sh)."; exit 2
+    else
+      echo "ffmpeg is missing. Install it with your system's package manager, then run ./setup.sh again."; exit 2
+    fi
   else
     echo "Please install Homebrew (https://brew.sh) and then: brew install ffmpeg"; exit 1
   fi
@@ -53,7 +65,7 @@ if [ "${WITH_OASIS:-0}" = "1" ]; then
   [ -x .venv-oasis/bin/python ] || "$UV" venv --python 3.11 .venv-oasis -q
   "$UV" pip install --python .venv-oasis/bin/python -q camel-oasis && echo "  OASIS installed in .venv-oasis"
   if command -v ollama >/dev/null; then ollama pull qwen2.5:7b-instruct >/dev/null && echo "  Local model ready"; else
-    echo "  Ollama not installed ('brew install ollama && brew services start ollama'). The OASIS layer stays off until then."; fi
+    echo "  Ollama not installed (https://ollama.com/download). The OASIS layer stays off until then."; fi
 else
   echo "  skipped"
 fi
@@ -72,7 +84,7 @@ if command -v node >/dev/null && command -v npm >/dev/null; then
     && echo "  Official Remotion editing skills installed"
 else
   echo "  Node.js is missing, so long videos will use the simpler built-in animation engine."
-  echo "  To get the Remotion motion graphics, install Node.js (system-wide: 'brew install node') and re-run."
+  echo "  To get the Remotion motion graphics, install Node.js (system-wide: 'brew install node' on a Mac, or your Linux package manager) and re-run."
 fi
 
 say_step "6/6 Installing the skills and the swarm seats into Claude Code"
