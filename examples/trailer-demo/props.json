@@ -1,0 +1,19 @@
+{
+ "theme": {"job": "demo", "surface": "#131c2b", "surfaceImg": "surface.jpg", "paper": "#e9e0c9", "ink": "#141a24", "pencil": "#a63a30",
+           "grade": "grayscale(1) sepia(0.3) hue-rotate(172deg) saturate(0.75) contrast(1.04)", "grain": ["grain0.png", "grain1.png", "grain2.png", "grain3.png", "grain4.png", "grain5.png"]},
+ "scenes": [
+  {"seconds": 6, "cam": {"from": [0, 6, 1.0, 0], "to": [-6, -14, 1.03, -0.3]}, "pieces": [
+    {"kind": "print", "src": "print1.jpg", "x": 70, "y": 230, "w": 880, "rot": -1.4, "at": 0, "cap": "Source of the film, place, year"},
+    {"kind": "doc", "src": "page.jpg", "size": [1400, 1800], "x": 1000, "y": 150, "w": 800, "rot": 1.6, "at": 0.4, "cap": "The real page · archive name, date", "mark": {"left": "8%", "top": "33%", "w": 560, "at": 2.2}},
+    {"kind": "label", "t": "MONDAY, 9 A.M.", "x": 96, "y": 70, "at": 0.2, "size": 70, "rot": -1.6}]},
+  {"seconds": 5, "join": "left", "pieces": [
+    {"kind": "print", "src": "print2.jpg", "x": 110, "y": 120, "w": 820, "rot": -1.6, "at": 0, "cap": "A second source, year"},
+    {"kind": "print", "src": "print3.jpg", "x": 1010, "y": 330, "w": 780, "rot": 1.8, "at": 1.0, "from": [900, 300, 9], "cap": "A third source, year"},
+    {"kind": "label", "t": "For nineteen years, one person ran it.", "x": 560, "y": 900, "at": 2.0, "size": 54, "rot": -1.2, "dark": true}]},
+  {"seconds": 5, "join": "up", "cam": {"from": [0, 0, 1.04, 0], "to": [10, -10, 1.0, 0.3]}, "pieces": [
+    {"kind": "print", "src": "print4.jpg", "x": 360, "y": 90, "w": 1200, "rot": 0.6, "at": 0, "cap": "A wide shot, source, year"},
+    {"kind": "print", "src": "print5.jpg", "x": 90, "y": 560, "w": 560, "rot": -2.2, "at": 1.4, "from": [-900, 300, -9], "cap": "A detail, source, year"},
+    {"kind": "label", "t": "Then the board voted.", "x": 1120, "y": 880, "at": 2.4, "size": 58, "rot": 1.4}]}
+ ],
+ "title": {"text": "The eleven days", "seconds": 5, "pieces": ["print1.jpg", "print2.jpg", "print3.jpg", "print4.jpg", "print5.jpg", "print6.jpg", "print7.jpg", "print8.jpg"]}
+}
