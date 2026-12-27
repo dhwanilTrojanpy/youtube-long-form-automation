@@ -36,3 +36,6 @@ remotion/public/jobs/*
 .claude/skills/
 .claude/agents/
 .agents/
+
+# server job logs and locks (deploy/)
+logs/
