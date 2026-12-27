@@ -1,0 +1,7 @@
+{
+  "name": "youtube-long-form-automation",
+  "version": "0.1.0",
+  "description": "Make long, sourced, story-driven YouTube videos with Claude Code: rule files for every step, two agent swarms (topic choice and review loop), and a Python and Remotion toolbox where every step also runs alone.",
+  "license": "MIT",
+  "keywords": ["youtube", "long-form", "video", "remotion", "faceless-channel", "agent-swarm", "storytelling"]
+}

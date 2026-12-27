@@ -1,0 +1,14 @@
+{
+  "name": "youtube-long-form-automation",
+  "description": "One plugin: the long-form YouTube workflow for Claude Code.",
+  "owner": {
+    "name": "youtube-long-form-automation authors"
+  },
+  "plugins": [
+    {
+      "name": "youtube-long-form-automation",
+      "source": "./",
+      "description": "Skills and swarm seats for making long YouTube videos. Clone the repo to get the tools they drive."
+    }
+  ]
+}
