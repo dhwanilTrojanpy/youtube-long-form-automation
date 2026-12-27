@@ -1,6 +1,6 @@
 ---
 name: upload-video
-description: Uploads a finished video from projects/<slug>/output to YouTube with the visibility the owner chose for that video (private when he has not said) with title, description, tags, thumbnail and captions, using the official YouTube API. Use only when the user explicitly asks to upload or publish a specific video.
+description: "Uploads a finished video from projects/<slug>/output to YouTube with the visibility the owner chose for that video (private when he has not said) with title, description, tags, thumbnail and captions, using the official YouTube API. Use only when the user explicitly asks to upload or publish a specific video."
 ---
 
 # Upload video

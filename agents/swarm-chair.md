@@ -1,6 +1,6 @@
 ---
 name: swarm-chair
-description: Chairs the topic swarm and the review swarm. Collects every seat's JSON, runs the debate round, applies vetoes and weights, and writes the decision file. Use to finish a swarm run.
+description: "Chairs the topic swarm and the review swarm. Collects every seat's JSON, runs the debate round, applies vetoes and weights, and writes the decision file. Use to finish a swarm run."
 tools: Read, Grep, Glob, Bash, Write
 ---
 

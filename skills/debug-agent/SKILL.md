@@ -1,6 +1,6 @@
 ---
 name: debug-agent
-description: Fixes a failed pipeline step and gets the run going again. Use when any step of the faceless channel workflow fails or stops (render, narration, research, OASIS, thumbnails, email), when the supervisor emails that a run stopped, or when the user says something broke, failed, is stuck or stopped.
+description: "Fixes a failed pipeline step and gets the run going again. Use when any step of the faceless channel workflow fails or stops (render, narration, research, OASIS, thumbnails, email), when the supervisor emails that a run stopped, or when the user says something broke, failed, is stuck or stopped."
 ---
 
 # Debug agent

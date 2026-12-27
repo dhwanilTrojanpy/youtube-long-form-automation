@@ -158,17 +158,24 @@ def cmd_status(project):
 
 
 def seats():
-    return {f.stem: f for f in sorted((ROOT / "agents").rglob("*.md"))}
+    return {f.stem: f for f in sorted((ROOT / "agents").glob("*.md"))}
+
+
+def groups():
+    cfg = json.loads((ROOT / "config/swarm.json").read_text())
+    r = cfg["review_swarm"]
+    return {"topic-swarm": cfg["topic_swarm"]["seats"], "review-swarm": r["critics"] + r["checkers"] + r["viewers"], "both": ["swarm-chair"]}
 
 
 def cmd_swarm(rest):
     s = seats()
     if not rest or rest[0] == "list":
-        for group in ("topic-swarm", "review-swarm"):
-            print(f"\n{group}  (skill: /{group})")
-            for name, f in s.items():
-                if f.parent.name == group:
-                    desc = next((l[13:] for l in f.read_text().split("\n") if l.startswith("description: ")), "")
+        for group, names in groups().items():
+            print(f"\n{group}" + ("" if group == "both" else f"  (skill: /{group})"))
+            for name in names:
+                if name in s:
+                    f = s[name]
+                    desc = next((l[13:].strip('"') for l in f.read_text().split("\n") if l.startswith("description: ")), "")
                     print(f"  {name:<28} {desc.split('. ', 2)[1] if desc.count('. ') > 1 else desc}")
         print("\nRead one:  python pipeline.py swarm show <seat>     Settings: config/swarm.json")
         return

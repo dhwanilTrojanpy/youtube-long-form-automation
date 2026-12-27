@@ -1,6 +1,6 @@
 ---
 name: fact-and-fairness-checker
-description: Review swarm seat. Checks every spoken and on-screen claim in the finished file against the fact file, and every person against the fairness rule. Use after a video is rendered.
+description: "Review swarm seat. Checks every spoken and on-screen claim in the finished file against the fact file, and every person against the fairness rule. Use after a video is rendered."
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
 ---
 

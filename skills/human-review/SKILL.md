@@ -1,6 +1,6 @@
 ---
 name: human-review
-description: The last gate before a Your Channel video is delivered or uploaded. A separate fresh-eyes reviewer agent is given only the finished files and judges them like a human viewer and a strict editor - thumbnail at phone size beside real competitor thumbnails, title, first 30 seconds, trailer opening, pacing, story, design and ending - scored 1 to 10 with exact fixes, pass mark, at most two fix rounds. Use after the build and its checks pass, before the upload package, or when the owner says review it like a human, final review, is it good enough to post.
+description: "The last gate before a Your Channel video is delivered or uploaded. A separate fresh-eyes reviewer agent is given only the finished files and judges them like a human viewer and a strict editor - thumbnail at phone size beside real competitor thumbnails, title, first 30 seconds, trailer opening, pacing, story, design and ending - scored 1 to 10 with exact fixes, pass mark, at most two fix rounds. Use after the build and its checks pass, before the upload package, or when the owner says review it like a human, final review, is it good enough to post."
 ---
 
 # Human-style review gate

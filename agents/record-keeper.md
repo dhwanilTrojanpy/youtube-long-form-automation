@@ -1,6 +1,6 @@
 ---
 name: record-keeper
-description: Topic swarm seat. Judges whether the story can be proven and shown fairly: primary sources, real material for the screen, living people handled by the record. Use when scoring topic candidates.
+description: "Topic swarm seat. Judges whether the story can be proven and shown fairly: primary sources, real material for the screen, living people handled by the record. Use when scoring topic candidates."
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
 ---
 

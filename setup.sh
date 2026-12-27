@@ -82,7 +82,7 @@ for d in skills/*/; do
   rm -rf ".claude/skills/$name"; cp -R "$d" ".claude/skills/$name"
   echo "  installed skill: /$name"
 done
-for f in agents/*/*.md; do
+for f in agents/*.md; do
   cp "$f" ".claude/agents/$(basename "$f")"
 done
 echo "  installed $(ls .claude/agents | wc -l | tr -d ' ') swarm seats (python pipeline.py swarm list)"

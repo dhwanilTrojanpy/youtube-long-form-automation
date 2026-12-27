@@ -1,6 +1,6 @@
 ---
 name: retention-judge
-description: Topic swarm seat. Judges whether the story has an engine that holds a viewer for the whole video: a reversal, a clock, stakes. Use when scoring topic candidates.
+description: "Topic swarm seat. Judges whether the story has an engine that holds a viewer for the whole video: a reversal, a clock, stakes. Use when scoring topic candidates."
 tools: Read, Grep, Glob, Bash
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: longform-story
-description: Plans one Your Channel behind-the-scenes story in the channel's studied style - the topic, the script with voice sheet, the edit plan and the packaging. Use when the owner says longform a story, next story, pick a topic, write the script, plan the edit, design the thumbnail, or for the Your Channel MAKE step.
+description: "Plans one Your Channel behind-the-scenes story in the channel's studied style - the topic, the script with voice sheet, the edit plan and the packaging. Use when the owner says longform a story, next story, pick a topic, write the script, plan the edit, design the thumbnail, or for the Your Channel MAKE step."
 ---
 
 # Longform a story (Your Channel)

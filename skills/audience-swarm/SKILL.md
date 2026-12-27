@@ -1,6 +1,6 @@
 ---
 name: audience-swarm
-description: Predicts how a planned or finished video will be received using a swarm of thousands of simulated viewer personas (click, watch time, like, comment, share, influence on each other, by region, age and posting hour) plus a debate panel of persona agents that argue and vote. Use before publishing, to compare titles/thumbnails/hooks, or when asked how people will react.
+description: "Predicts how a planned or finished video will be received using a swarm of thousands of simulated viewer personas (click, watch time, like, comment, share, influence on each other, by region, age and posting hour) plus a debate panel of persona agents that argue and vote. Use before publishing, to compare titles/thumbnails/hooks, or when asked how people will react."
 ---
 
 # Audience swarm

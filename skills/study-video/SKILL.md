@@ -1,6 +1,6 @@
 ---
 name: study-video
-description: Downloads and studies a YouTube video or channel the owner points to, then writes a complete AGENT_BRIEF.md and scenes.json from which another agent can make a video in a similar animation style - look, motion, script tone, wording, voice, music, footage and images. Use when the owner gives a YouTube link, @handle, channel name or a local video file as a sample or reference, or says study, analyse, learn from or make it like this video or channel.
+description: "Downloads and studies a YouTube video or channel the owner points to, then writes a complete AGENT_BRIEF.md and scenes.json from which another agent can make a video in a similar animation style - look, motion, script tone, wording, voice, music, footage and images. Use when the owner gives a YouTube link, @handle, channel name or a local video file as a sample or reference, or says study, analyse, learn from or make it like this video or channel."
 ---
 
 # Study a video or channel

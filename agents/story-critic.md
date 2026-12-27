@@ -1,6 +1,6 @@
 ---
 name: story-critic
-description: Review swarm seat. Scores the story and the ending of the finished video. Use after a video is rendered.
+description: "Review swarm seat. Scores the story and the ending of the finished video. Use after a video is rendered."
 tools: Read, Grep, Glob, Bash
 ---
 

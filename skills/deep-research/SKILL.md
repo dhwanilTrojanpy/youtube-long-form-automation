@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: Deep topic and audience research for the channels, beyond the first page of search results - Wikipedia interest and momentum, what is trending, YouTube autocomplete, real comments, research papers, forums, Reddit and subreddits, X posts, databases and archives. Use when choosing topics or niches, fact-checking a story, or finding what viewers ask for.
+description: "Deep topic and audience research for the channels, beyond the first page of search results - Wikipedia interest and momentum, what is trending, YouTube autocomplete, real comments, research papers, forums, Reddit and subreddits, X posts, databases and archives. Use when choosing topics or niches, fact-checking a story, or finding what viewers ask for."
 ---
 
 # Deep research

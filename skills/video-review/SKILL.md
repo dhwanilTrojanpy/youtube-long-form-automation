@@ -1,6 +1,6 @@
 ---
 name: video-review
-description: Pre-publish critique panel that estimates whether viewers will click, keep watching, like and comment on a finished video, using several independent reviewer agents (target viewers in US/Canada/UK, a YouTube growth strategist, and a fact and policy checker), then gives a score and the top fixes. Use after /make-video, or when the user asks "will people like this", review, critique or predict performance.
+description: "Pre-publish critique panel that estimates whether viewers will click, keep watching, like and comment on a finished video, using several independent reviewer agents (target viewers in US/Canada/UK, a YouTube growth strategist, and a fact and policy checker), then gives a score and the top fixes. Use after /make-video, or when the user asks \"will people like this\", review, critique or predict performance."
 ---
 
 # Video review panel

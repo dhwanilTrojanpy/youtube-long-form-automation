@@ -1,6 +1,6 @@
 ---
 name: design-critic
-description: Review swarm seat. Scores design against the design rules: placement, type, colour, motion, the video's own theme, logo and watermark. Use after a video is rendered.
+description: "Review swarm seat. Scores design against the design rules: placement, type, colour, motion, the video's own theme, logo and watermark. Use after a video is rendered."
 tools: Read, Grep, Glob, Bash
 ---
 

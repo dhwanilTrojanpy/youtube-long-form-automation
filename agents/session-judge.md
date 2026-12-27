@@ -1,6 +1,6 @@
 ---
 name: session-judge
-description: Topic swarm seat. Judges whether this video leads to another watch and builds a returning audience: series, playlists, the channel's shape. Use when scoring topic candidates.
+description: "Topic swarm seat. Judges whether this video leads to another watch and builds a returning audience: series, playlists, the channel's shape. Use when scoring topic candidates."
 tools: Read, Grep, Glob, Bash
 ---
 

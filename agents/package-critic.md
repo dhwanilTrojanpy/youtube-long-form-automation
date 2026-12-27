@@ -1,6 +1,6 @@
 ---
 name: package-critic
-description: Review swarm seat. Scores the thumbnail and the title on a phone-size shelf beside real competitors. Use after a video is rendered.
+description: "Review swarm seat. Scores the thumbnail and the title on a phone-size shelf beside real competitors. Use after a video is rendered."
 tools: Read, Grep, Glob, Bash
 ---
 

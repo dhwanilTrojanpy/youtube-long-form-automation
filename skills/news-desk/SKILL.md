@@ -1,6 +1,6 @@
 ---
 name: news-desk
-description: Runs the news channel (Your Channel). Finds the most interesting confirmed news of the last 1-3 days across tech, AI, science, world and business, checks facts and ad safety, picks stories by public interest and YouTube demand, and plans the weekly deep dive. Use when the user says latest news, what's happening, news video, or run the news channel.
+description: "Runs the news channel (Your Channel). Finds the most interesting confirmed news of the last 1-3 days across tech, AI, science, world and business, checks facts and ad safety, picks stories by public interest and YouTube demand, and plans the weekly deep dive. Use when the user says latest news, what's happening, news video, or run the news channel."
 ---
 
 # News desk

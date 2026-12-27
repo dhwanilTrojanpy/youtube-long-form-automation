@@ -1,6 +1,6 @@
 ---
 name: fact-check-story
-description: Fact-checks a Your Channel story before narration and again before upload - every claim against its source, fairness to the people named, and writes the sources block for the video description. Use when the owner says fact check, verify the script, check the findings, or before any Your Channel video is narrated or posted.
+description: "Fact-checks a Your Channel story before narration and again before upload - every claim against its source, fairness to the people named, and writes the sources block for the video description. Use when the owner says fact check, verify the script, check the findings, or before any Your Channel video is narrated or posted."
 ---
 
 # Fact-check a story

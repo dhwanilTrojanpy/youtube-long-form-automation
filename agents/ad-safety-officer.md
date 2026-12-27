@@ -1,6 +1,6 @@
 ---
 name: ad-safety-officer
-description: Topic swarm seat. Judges policy and advertiser risk: would this topic be removed, age-restricted, demonetised or draw a strike. Use when scoring topic candidates.
+description: "Topic swarm seat. Judges policy and advertiser risk: would this topic be removed, age-restricted, demonetised or draw a strike. Use when scoring topic candidates."
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: long-form-autopilot
-description: Runs the whole long-video workflow for one video, from topic research to a reviewed file ready to upload, following docs/RULEBOOK.md step by step with both agent swarms and every gate. Use when the user says make the next video, run the workflow, or run everything.
+description: "Runs the whole long-video workflow for one video, from topic research to a reviewed file ready to upload, following docs/RULEBOOK.md step by step with both agent swarms and every gate. Use when the user says make the next video, run the workflow, or run everything."
 ---
 
 # Long-form autopilot

@@ -1,6 +1,6 @@
 ---
 name: policy-watch
-description: Keeps the channels inside YouTube's rules - checks the official monetization, inauthentic/reused content, AI disclosure, advertiser-friendly, community, copyright and Shorts pages for changes, reads official announcements and creator news, and runs the compliance gate on scripts. Use before every production run, weekly, or when the user asks about YouTube rules, demonetization or bans.
+description: "Keeps the channels inside YouTube's rules - checks the official monetization, inauthentic/reused content, AI disclosure, advertiser-friendly, community, copyright and Shorts pages for changes, reads official announcements and creator news, and runs the compliance gate on scripts. Use before every production run, weekly, or when the user asks about YouTube rules, demonetization or bans."
 ---
 
 # Policy watch

@@ -1,11 +1,11 @@
 ---
 name: review-swarm
-description: Reviews a rendered long video with a swarm of fresh-eyes agents (five critics, two checkers, three viewer personas), merges their feedback into one fix list, has the builder apply it, and loops with new reviewers until the video passes the review gate or the round limit is reached. Use after /make-video, or when the user says review the video, run the review loop, or get feedback until it is final.
+description: "Reviews a rendered long video with a swarm of fresh-eyes agents (five critics, two checkers, three viewer personas), merges their feedback into one fix list, has the builder apply it, and loops with new reviewers until the video passes the review gate or the round limit is reached. Use after /make-video, or when the user says review the video, run the review loop, or get feedback until it is final."
 ---
 
 # Review swarm and the fix loop
 
-Rules: `docs/rules/12_REVIEW_GATE.md` (the rubric, blockers, pass mark and fix rounds are unchanged by this skill; the swarm is a wider way to run the same gate). Settings: `config/swarm.json`. Personas: `agents/review-swarm/*.md`.
+Rules: `docs/rules/12_REVIEW_GATE.md` (the rubric, blockers, pass mark and fix rounds are unchanged by this skill; the swarm is a wider way to run the same gate). Settings: `config/swarm.json`. Personas: `agents/*.md`.
 
 The honest limit, said in every report: no agent can hear. Voice and music are judged from the transcript and measurements, and the report lists the time codes a person must listen to.
 

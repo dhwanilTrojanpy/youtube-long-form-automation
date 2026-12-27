@@ -1,6 +1,6 @@
 ---
 name: originality-judge
-description: Topic swarm seat. Judges whether our angle is new: something the existing videos did not say, backed by fresh evidence. Use when scoring topic candidates.
+description: "Topic swarm seat. Judges whether our angle is new: something the existing videos did not say, backed by fresh evidence. Use when scoring topic candidates."
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
 ---
 

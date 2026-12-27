@@ -1,6 +1,6 @@
 ---
 name: demand-scout
-description: Topic swarm seat. Measures whether people want this story right now and whether YouTube is already full of it. Use when scoring topic candidates.
+description: "Topic swarm seat. Measures whether people want this story right now and whether YouTube is already full of it. Use when scoring topic candidates."
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
 ---
 

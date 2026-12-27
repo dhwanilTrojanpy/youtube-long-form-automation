@@ -1,6 +1,6 @@
 ---
 name: make-video
-description: Makes one complete, upload-ready faceless YouTube video for one channel - researches facts, writes the story (simple words, strong hook, series parts), narrates it (Chatterbox/Kokoro), builds documentary visuals (animated maps, cut-out portraits, newspaper clippings, real archival footage, graphics), captions, music, thumbnails, titles, descriptions, tags and hashtags, then runs the compliance gate, QA and the audience swarm. Use when the user says make video, next video, create a video, or names a topic. Usually called by /channel-autopilot.
+description: "Makes one complete, upload-ready faceless YouTube video for one channel - researches facts, writes the story (simple words, strong hook, series parts), narrates it (Chatterbox/Kokoro), builds documentary visuals (animated maps, cut-out portraits, newspaper clippings, real archival footage, graphics), captions, music, thumbnails, titles, descriptions, tags and hashtags, then runs the compliance gate, QA and the audience swarm. Use when the user says make video, next video, create a video, or names a topic. Usually called by /channel-autopilot."
 ---
 
 # Make video (1 long video)

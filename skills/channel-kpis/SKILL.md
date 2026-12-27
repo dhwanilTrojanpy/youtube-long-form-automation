@@ -1,6 +1,6 @@
 ---
 name: channel-kpis
-description: Tracks the channel's KPIs after videos are live - views per day, like and comment rates per video vs niche benchmarks and targets, then recommends what to make next and what to fix (titles, thumbnails, hooks, length). Use when the user asks how the channel or a video is doing, for analytics, KPIs, or what to make next.
+description: "Tracks the channel's KPIs after videos are live - views per day, like and comment rates per video vs niche benchmarks and targets, then recommends what to make next and what to fix (titles, thumbnails, hooks, length). Use when the user asks how the channel or a video is doing, for analytics, KPIs, or what to make next."
 ---
 
 # Channel KPIs

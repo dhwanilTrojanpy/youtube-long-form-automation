@@ -1,6 +1,6 @@
 ---
 name: pacing-critic
-description: Review swarm seat. Scores pacing from frames and voice measurements: where a viewer would drift. Use after a video is rendered.
+description: "Review swarm seat. Scores pacing from frames and voice measurements: where a viewer would drift. Use after a video is rendered."
 tools: Read, Grep, Glob, Bash
 ---
 

@@ -1,11 +1,11 @@
 ---
 name: topic-swarm
-description: Picks the next long video's topic. Builds 6 to 10 candidates from what is in the news now and from renowned events people still look up, then runs eight persona agents, one for each signal YouTube's recommendation system follows (shown, chosen, watched, satisfied), through two rounds of scoring and debate. Use when the user says find a topic, research topics, what should the next video be, or run the topic swarm.
+description: "Picks the next long video's topic. Builds 6 to 10 candidates from what is in the news now and from renowned events people still look up, then runs eight persona agents, one for each signal YouTube's recommendation system follows (shown, chosen, watched, satisfied), through two rounds of scoring and debate. Use when the user says find a topic, research topics, what should the next video be, or run the topic swarm."
 ---
 
 # Topic swarm (long videos only)
 
-Rules that govern this skill: `docs/rules/01_RESEARCH.md` parts 1.1 to 1.3, `docs/rules/03_TITLE_AND_THUMBNAIL.md` part 1 (how YouTube decides who sees a video), `docs/RULEBOOK.md` steps 1 to 4. Settings: `config/swarm.json`. Personas: `agents/topic-swarm/*.md` (installed in `.claude/agents/`).
+Rules that govern this skill: `docs/rules/01_RESEARCH.md` parts 1.1 to 1.3, `docs/rules/03_TITLE_AND_THUMBNAIL.md` part 1 (how YouTube decides who sees a video), `docs/RULEBOOK.md` steps 1 to 4. Settings: `config/swarm.json`. Personas: `agents/*.md` (installed in `.claude/agents/`).
 
 The idea: YouTube's own description of its system is a chain. A video is **shown** to people interested in the topic, **chosen** or passed over, **watched** or left, and the viewer is **satisfied** or not. Each seat of the swarm owns one link of that chain, plus four seats for what the chain does not cover (originality, the channel's shape, proof and fairness, policy). No seat can see the whole picture, on purpose.
 

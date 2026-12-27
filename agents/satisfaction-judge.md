@@ -1,6 +1,6 @@
 ---
 name: satisfaction-judge
-description: Topic swarm seat. Judges whether a viewer would be glad they watched: does the video keep its promise and leave them with something. Use when scoring topic candidates.
+description: "Topic swarm seat. Judges whether a viewer would be glad they watched: does the video keep its promise and leave them with something. Use when scoring topic candidates."
 tools: Read, Grep, Glob, Bash
 ---
 

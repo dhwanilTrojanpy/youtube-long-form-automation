@@ -1,6 +1,6 @@
 ---
 name: kpi-brain
-description: KPI and decision team for the faceless channels. Tracks and predicts KPIs for every production step (topic, title, thumbnail, hook, script, voice, visuals, music, captions, description, tags, hashtags, posting time, playlists, comments, policy, revenue, growth), learns what audiences watch now versus before, and decides what to make next. Use for analytics, KPIs, predictions, what to post, when to post, or why a video did well or badly.
+description: "KPI and decision team for the faceless channels. Tracks and predicts KPIs for every production step (topic, title, thumbnail, hook, script, voice, visuals, music, captions, description, tags, hashtags, posting time, playlists, comments, policy, revenue, growth), learns what audiences watch now versus before, and decides what to make next. Use for analytics, KPIs, predictions, what to post, when to post, or why a video did well or badly."
 ---
 
 # KPI brain

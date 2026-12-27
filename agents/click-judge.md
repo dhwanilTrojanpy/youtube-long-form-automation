@@ -1,6 +1,6 @@
 ---
 name: click-judge
-description: Topic swarm seat. Judges whether a title and thumbnail for this topic would be chosen on a phone home feed among ten other videos. Use when scoring topic candidates.
+description: "Topic swarm seat. Judges whether a title and thumbnail for this topic would be chosen on a phone home feed among ten other videos. Use when scoring topic candidates."
 tools: Read, Grep, Glob, Bash
 ---
 

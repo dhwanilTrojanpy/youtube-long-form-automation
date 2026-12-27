@@ -1,6 +1,6 @@
 ---
 name: first-minute-critic
-description: Review swarm seat. Scores the first 30 seconds and the trailer opening up to the title. Use after a video is rendered.
+description: "Review swarm seat. Scores the first 30 seconds and the trailer opening up to the title. Use after a video is rendered."
 tools: Read, Grep, Glob, Bash
 ---
 

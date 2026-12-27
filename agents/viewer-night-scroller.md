@@ -1,6 +1,6 @@
 ---
 name: viewer-night-scroller
-description: Review swarm seat. A viewer persona who watches the finished video in character and reports when they would click, leave, like and comment. Use after a video is rendered.
+description: "Review swarm seat. A viewer persona who watches the finished video in character and reports when they would click, leave, like and comment. Use after a video is rendered."
 tools: Read, Grep, Glob, Bash
 ---
 

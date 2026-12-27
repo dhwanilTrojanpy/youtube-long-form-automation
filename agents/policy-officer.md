@@ -1,6 +1,6 @@
 ---
 name: policy-officer
-description: Review swarm seat. Checks the finished video and its upload sheet against the YouTube platform rules. Use after a video is rendered.
+description: "Review swarm seat. Checks the finished video and its upload sheet against the YouTube platform rules. Use after a video is rendered."
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
 ---
 
