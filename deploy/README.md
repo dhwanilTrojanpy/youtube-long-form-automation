@@ -101,3 +101,7 @@ deploy/run_job.sh demo -- bash -c 'echo hello; exit 3'      # should email "[ALE
   one-time code in the subject, and only when the mail provider's own check says the sender is real (DMARC, or
   SPF and DKIM together). If your mail provider does not write that check into the message, set
   `APPROVAL_REQUIRE_AUTH=0` in `.env`; the sender's address is then easier to fake, so use a mailbox nobody else knows.
+
+## Your own timetable
+
+Copy `deploy/crontab.example` to `deploy/crontab.local` and change the times and jobs; `deploy/install_cron.sh` installs the local file when it exists. Git ignores it, and `deploy/*.local.md` too, which is the place for your own standing instructions to the scheduled runs (`deploy/run_agent.sh "read deploy/WEEK_PLAN.local.md, job <name>"`). The comment line above each job becomes its description in the calendar. Set the server clock to your own time zone first: `sudo timedatectl set-timezone <Area/City>` and `sudo systemctl restart cron`.
