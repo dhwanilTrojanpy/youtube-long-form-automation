@@ -1,0 +1,21 @@
+{
+ "_about": "Settings for the two agent swarms. Personas live in agents/. Skills: /topic-swarm and /review-swarm.",
+ "topic_swarm": {
+  "seats": ["demand-scout", "click-judge", "retention-judge", "satisfaction-judge", "originality-judge", "session-judge", "record-keeper", "ad-safety-officer"],
+  "weights": {"demand-scout": 15, "click-judge": 20, "retention-judge": 20, "satisfaction-judge": 15, "originality-judge": 10, "session-judge": 5, "record-keeper": 10, "ad-safety-officer": 5},
+  "hard_veto": ["record-keeper", "ad-safety-officer"],
+  "candidates": [6, 10],
+  "debate_when_scores_differ_by": 3,
+  "demand_mix": {"in_the_news_now": 0.5, "renowned_event": 0.5},
+  "pass_mark": 7.0
+ },
+ "review_swarm": {
+  "critics": ["package-critic", "first-minute-critic", "story-critic", "pacing-critic", "design-critic"],
+  "checkers": ["fact-and-fairness-checker", "policy-officer"],
+  "viewers": ["viewer-night-scroller", "viewer-documentary-fan", "viewer-skeptic"],
+  "rubric_weights": {"thumbnail": 20, "title": 15, "trailer opening": 15, "first 30 seconds": 10, "story": 10, "pacing": 8, "design": 8, "ending": 4},
+  "pass": {"weighted": 8.0, "thumbnail": 8, "title": 8, "trailer opening": 8, "no_item_under": 6, "blockers": 0},
+  "max_rounds": 2,
+  "stop_if_score_drops": true
+ }
+}
