@@ -151,12 +151,13 @@ Posts can be text, images, polls and quizzes. They may appear on subscribers' ho
 
 | # | Rule |
 |---|---|
-| 10.10.1 | At most 2 posts a week. One on the day a long video goes public (one line and the video). One optional poll between videos. |
+| 10.10.1 | At most 3 posts in any 7 days. Per long video: one teaser 24 to 48 hours before it goes public (a half-told true statement, the day it arrives, 1 to 3 stills from the video, no link, not the thumbnail) and one post on the day (one line and the video). One optional poll between videos, never in a week that has a teaser. Procedure: `skills/community-post/SKILL.md`; checks: `tools/community_post.py check`. |
 | 10.10.2 | A poll offers 2 to 4 neutral options about a topic or a format ("Which story next: A, B or C?" with options that already passed the topic tests). Never a poll on a person's guilt, character or fate. |
 | 10.10.3 | A poll result is one input to the topic table, never the decision. |
 | 10.10.4 | A post about a story states only fact-checked facts and follows the fairness rule. |
 | 10.10.5 | No behind-the-scenes posts that show a desk, a screen, a room, a voice memo, a location or a time of day. |
 | 10.10.6 | No reposting of other people's material. Our own stills and thumbnails only. |
+| 10.10.8 | A teaser never gives the answer, never uses the title's own gap, and is 60 words or fewer with at most 2 hashtags. One plain line may say why to subscribe. No begging and no promised numbers. |
 | 10.10.7 | Every post is drafted by the assistant and posted by the owner (level C) until he widens the standing approval in writing. |
 
 ## 10.11 Learning from comments
