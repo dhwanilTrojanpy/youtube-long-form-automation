@@ -175,6 +175,7 @@ It walks the whole procedure and stops at each gate. Or go phase by phase:
 | `/make-video` | look, voice, music, thumbnails, render, build checks |
 | `/review-swarm` | ten fresh agents review, the fixes are applied, repeat until PASS |
 | `/upload-video` | only when you say so, at the visibility you choose |
+| `/community-post` | a teaser post one or two days before, the post on the day and an optional poll, with stills cut from the video; you post them |
 
 Long jobs (voice and render) run under a supervisor that survives a closed terminal and resumes where it stopped:
 
@@ -384,6 +385,7 @@ These files were written while making real videos, and they keep their history: 
 | `/video-review` | a four-person critique panel (an older, lighter review) |
 | `/audience-swarm` | 50,000 simulated viewers and a persona debate panel |
 | `/upload-video` | the upload, on your word only |
+| `/community-post` | community posts for a video: teaser, launch post, poll. Drafted and checked here, posted by you |
 | `/study-video` | studies a reference video you choose and writes a style brief |
 | `/policy-watch` | watches YouTube's policy pages |
 | `/kpi-brain`, `/channel-kpis` | reads real results and turns them into rules for the next video |
@@ -410,7 +412,7 @@ The `/study-video` skill is how the style briefs that some rules mention (`STYLE
 | Running | `supervisor.py` (checkpointed runs that resume), `longform_run.py` (one project end to end), `notify.py` (optional email alerts) |
 | Review | `review_pack.py` |
 | Study | `study_video.py`, `study_extra.py`, `study_music.py`, `script_study.py` |
-| Upload and feedback | `upload_youtube.py`, `channel_kpis.py`, `kpi_engine.py`, `growth_lab.py` |
+| Upload and feedback | `upload_youtube.py`, `community_post.py`, `channel_kpis.py`, `kpi_engine.py`, `growth_lab.py` |
 | Audience simulation | `swarm.py`, `oasis_sim.py` |
 
 Each file starts with a docstring that says what it does and how to call it.
