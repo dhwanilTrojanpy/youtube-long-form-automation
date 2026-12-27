@@ -23,6 +23,7 @@ Long videos only. There is no Shorts workflow in this repo.
 - [Install](#install)
 - [Make a video](#make-a-video)
 - [Run one step alone](#run-one-step-alone)
+- [Run it on a server](#run-it-on-a-server)
 - [The topic swarm](#the-topic-swarm)
 - [The review swarm and the fix loop](#the-review-swarm-and-the-fix-loop)
 - [See or change a seat's personality](#see-or-change-a-seats-personality)
@@ -130,7 +131,7 @@ git clone https://github.com/dhwanilTrojanpy/youtube-long-form-automation.git
 cd youtube-long-form-automation && ./setup.sh
 ```
 
-`setup.sh` is safe to run again. It checks ffmpeg, creates a Python 3.12 environment in `.venv`, downloads the Kokoro voice model (about 350 MB), installs the Chatterbox expressive voice in its own environment (about 2 GB), installs the Remotion packages, copies the skills into `.claude/skills/` and the swarm seats into `.claude/agents/`, and ends with a check list. You need [Homebrew](https://brew.sh), `ffmpeg`, Node.js and [Claude Code](https://code.claude.com/docs).
+`setup.sh` is safe to run again. It checks ffmpeg, creates a Python 3.12 environment in `.venv`, downloads the Kokoro voice model (about 350 MB), installs the Chatterbox expressive voice in its own environment (about 2 GB), installs the Remotion packages, copies the skills into `.claude/skills/` and the swarm seats into `.claude/agents/`, and ends with a check list. You need `ffmpeg`, Node.js and [Claude Code](https://code.claude.com/docs). On a Mac the installer uses [Homebrew](https://brew.sh) for ffmpeg; on Linux it uses the system package manager (`FFMPEG_AUTO=1 ./setup.sh` installs it for you).
 
 Then set your channel:
 
@@ -244,6 +245,17 @@ printf "A founder ran it for nineteen years.\nHow did she lose it?\nWe will go t
 ```
 
 It fails the second line as a question and the third as an instruction, which is what the trailer rules ask for.
+
+## Run it on a server
+
+The folder [`deploy/`](deploy/README.md) runs the workflow on an always-on Linux server with no screen, by cron. You hear from it only by email and you decide only by replying to email.
+
+- `deploy/run_job.sh` wraps each scheduled job: one copy at a time, a log per day in `logs/cron/`, a time limit, and an email with the last log lines when a job fails.
+- `deploy/approval.py` emails you when a trailer or a finished video is ready, with a small preview attached, and reads your reply. The first word decides: APPROVE, CHANGES or REJECT. Nothing is uploaded without an approved record for that exact file.
+- `deploy/run_agent.sh` starts one unattended Claude Code run with `deploy/AGENT_BRIEF.md`, which says where the run must email you and stop.
+- `deploy/install_cron.sh` installs the schedule in `deploy/crontab.example`. `deploy/health_check.sh` checks disk space and the Claude sign-in once a day.
+
+Two things to know before you use it. The unattended run skips Claude Code's permission prompts, because nobody is there to answer them, so use a server that holds nothing but this project. And approval by email is only as safe as the mailbox: a reply counts only from an address you list, with the one-time code in the subject, and when the mail provider confirms the sender. Setup, the list of emails you get, and the limits are in [`deploy/README.md`](deploy/README.md).
 
 ## The topic swarm
 
@@ -413,6 +425,7 @@ docs/             RULEBOOK.md, TRAILER.md, rules/, img/
 config/           channel settings, swarm settings, playbook, pronunciation list
 tools/            the Python programs
 remotion/         the animation engine (React components) and the trailer kit
+deploy/           run on a server: cron jobs, email alerts, approval by email
 examples/         trailer demo, scene-kind demo data, the script that renders the README pictures
 pipeline.py       list, explain and run any single step; inspect the swarms
 setup.sh          installer

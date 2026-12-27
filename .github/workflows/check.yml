@@ -9,7 +9,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Python files compile
-        run: python -m py_compile pipeline.py tools/*.py examples/*.py examples/trailer-demo/*.py
+        run: python -m py_compile pipeline.py tools/*.py deploy/*.py examples/*.py examples/trailer-demo/*.py
+      - name: Shell scripts parse
+        run: for f in setup.sh deploy/*.sh; do bash -n "$f"; done
       - name: Settings files are valid JSON
         run: |
           for f in config/*.json config/channels/*.json .claude-plugin/*.json examples/*/*.json; do python -c "import json,sys; json.load(open(sys.argv[1]))" "$f"; done
