@@ -170,7 +170,7 @@ Explicit `paper`, `accent1`, `accent2`, `desk`, `transition` in `look` still win
 | `captions` | strip, chips, bare | caption style |
 | `endcard` | row, stack, center | end-card layout |
 
-**Not part of the look:** the BU corner mark and the end logo. They are brand yellow `#ffd400` with black letters, same shape and place, in every video.
+**Not part of the look:** the channel's corner mark and the end logo. They are brand yellow `#ffd400` with black letters, same shape and place, in every video.
 
 ### `chaptercard` (3 s, 2.5 to 3.5)
 
@@ -189,7 +189,7 @@ Explicit `paper`, `accent1`, `accent2`, `desk`, `transition` in `look` still win
 
 `{"endcard": {"line": "closing line", "highlight": ["phrase"], "layout": "row"|"stack"|"center", "next": "Next story soon" | false, "words": ["Like", "Share", "Subscribe"], "tagline": "...", "ask": "..."}}`
 
-BU mark, the closing line, then a hand-drawn thumb, arrow and bell arriving one after another with their words, a marker loop round Subscribe, and the "next story soon" strip. No emoji, stock icons or platform logo. `layout` defaults to `look.variant.endcard`. When the video ends on it there is no separate end logo and the corner mark leaves as it starts. It counts as a made graphic and is exempt from the "nothing new for 4 s" count while it animates. Sound: paper, a pop per icon, marker loop.
+channel mark, the closing line, then a hand-drawn thumb, arrow and bell arriving one after another with their words, a marker loop round Subscribe, and the "next story soon" strip. No emoji, stock icons or platform logo. `layout` defaults to `look.variant.endcard`. When the video ends on it there is no separate end logo and the corner mark leaves as it starts. It counts as a made graphic and is exempt from the "nothing new for 4 s" count while it animates. Sound: paper, a pop per icon, marker loop.
 
 ### `flashrun`: the trailer's "coming up" run
 

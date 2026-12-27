@@ -20,7 +20,7 @@ export const THEMES: Record<string, any> = THEMES_JSON as any;
 // `variant` is the rest of the video's own look, picked per video by tools/longform.py pick_look so no two videos in a row
 // share a combination (owner, 2026-12-23): {paper: fibre | speckle | laid | dots, desk, highlight: marker | underline | box | tape,
 // transition, chapters: [variant order], assemble: title | image | grid, captions: strip | chips | bare, endcard: row | stack | center}.
-// The BU mark, the corner bug and the end logo are NOT part of the look: brand yellow and black in every video.
+// The channel mark, the corner bug and the end logo are NOT part of the look: brand yellow and black in every video.
 export type UVariant = {paper?: string; desk?: DeskKind; highlight?: string; transition?: UTheme['transition']; chapters?: string[]; assemble?: string; captions?: string; endcard?: string; reveal?: string};
 export type UTheme = {theme?: string; variant?: UVariant; paper: 'cream' | 'grey' | 'black'; accent1: string; accent2: string; window: 'tv' | 'rounded' | 'filmgate';
   transition: 'slide' | 'flash' | 'cut' | 'leak' | 'longform'; desk?: DeskKind; accent1Dark?: string; accent2Dark?: string; chart?: string[]};
@@ -829,7 +829,7 @@ export const CutoutCard: React.FC<SP> = ({d, len, at, theme}) => {
   const halo = spring({frame: f - 6, fps, config: {damping: 14}});
   return (
     <Paper look={look}>
-      {/* the brand's highlighter block behind the head, drawn live (the same shape as the BU mark) */}
+      {/* the brand's highlighter block behind the head, drawn live (the same shape as the channel mark) */}
       <MarkerStroke w={600} h={470} color={look.accent2} seed={`halo${d.name}`} reveal={Math.min(1, halo)} style={{left: px + 40, top: 210, transform: 'rotate(-4deg)', mixBlendMode: look.dark ? 'normal' : 'multiply'}} />
       <div style={{position: 'absolute', left: px, top: BASE - H, width: 680, height: H, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', transform: `translateX(${(1 - slide) * (right ? 700 : -700)}px) rotate(${(1 - slide) * (right ? 5 : -5)}deg) scale(${1 + (f / fps) * 0.006})`, transformOrigin: '50% 100%'}}>
         {d.img ? <Img src={src(d.img)} style={{maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', filter: `${cutFilter(d.bw !== false)} drop-shadow(${(1 - landed) * (right ? -30 : 30) + 6}px ${8 + (1 - landed) * 22}px ${4 + (1 - landed) * 18}px rgba(30,22,8,0.28))`}} /> : null}

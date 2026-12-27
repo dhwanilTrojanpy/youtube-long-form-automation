@@ -4,7 +4,7 @@
 //                slow push and parallax, a torn band or marker stroke wiping across, the title arriving word by word,
 //                the chapter counted in hand-drawn ticks (never "Part 1"), one tease line, a rail of all chapter names
 //   turncard     for videos without chapters: one marker-underlined phrase over the running picture, 1.2 s, no number
-//   endcard      the closing moment of the long video: BU mark, closing line, like / share / subscribe drawn by hand
+//   endcard      the closing moment of the long video: channel mark, closing line, like / share / subscribe drawn by hand
 //   LikeShareSub the three hand-drawn icons, shared with the Shorts end card (LongformShort.tsx)
 // Everything is drawn in code as vector paths: no emoji, no stock icons, no platform logo or interface.
 // All colours come from the look (remotion/src/longformThemes.json). Nothing sits in the bottom 200 px.
@@ -320,7 +320,7 @@ export const AskTags: React.FC<{look: Look; at: number[]; size?: number; gap?: n
 // data: {line, highlight[], words: [like, share, subscribe], tagline, layout}. The default layout ("row") is the end
 // screen of docs/rules/04_DESIGN.md 12.5.1: an empty 16:9 slot for YouTube's watch-next video (x 96 to 864, y 250 to 682)
 // and an empty round slot for its subscribe button (300 px, centre 1380, 420), both drawn and still by frame 30 with
-// nothing inside them; the BU mark and tagline under the round slot (y 640 to 760); the three ask tags along y 820 to 880.
+// nothing inside them; the channel mark and tagline under the round slot (y 640 to 760); the three ask tags along y 820 to 880.
 // No bell, no red circle, no arrow. "stack" and "center" are the older layouts (data.layout or look.variant.endcard).
 export const EndCard: React.FC<SP> = ({d, len, theme, at: cues}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
@@ -449,7 +449,7 @@ export const EndCard: React.FC<SP> = ({d, len, theme, at: cues}) => {
         <circle cx={R + 12} cy={R + 12} r={R - 2} fill={paperIn} stroke="none" opacity={draw} />
         <circle cx={R + 12} cy={R + 12} r={R - 2} fill="none" stroke={ink} strokeWidth={4} strokeLinecap="round" strokeDasharray={`${circ} ${circ}`} strokeDashoffset={circ * (1 - draw)} transform={`rotate(-100 ${R + 12} ${R + 12})`} />
       </svg>
-      {/* the BU mark and the tagline under the round slot: y 640 to 760, centred on x 1380 */}
+      {/* the channel mark and the tagline under the round slot: y 640 to 760, centred on x 1380 */}
       <div style={{position: 'absolute', left: CX - 330, top: 640, width: 660, height: 120, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 14, height: 80}}>
           <div style={{marginTop: -22, marginLeft: -8, transform: `scale(${pop})`}}><MarkerMark size={112} reveal={eo(f, 4, 16)} seed="endm" flat={look.dark} /></div>

@@ -4,6 +4,7 @@
 // Drawn at 1280x720; the title card art is the same composition rendered with --scale=1.5 (1920x1080, not an upscale).
 // The pictures are prepared by tools/thumb_studio.py (print method). Second Channel does not use this file.
 import React, {useEffect, useState} from 'react';
+import {CHANNEL_MARK} from './channelBrand';
 import {AbsoluteFill, Img, continueRender, delayRender, random, staticFile} from 'remotion';
 import {measureText} from '@remotion/layout-utils';
 import {loadFont as loadAnton} from '@remotion/google-fonts/Anton';
@@ -283,12 +284,12 @@ export const PrintThumb: React.FC<PrintThumbProps> = (p) => {
       <WordStack words={p.words} x={col.x} y={wordsTop} W={col.w} H={wordsH} align="left" accent={p.accent} ink={P.ink} sheet={P.sheet} direction={p.direction} seed={seed} anim={an} />
       {p.proof && tProof > 0 ? <Proof src={p.proof} x={proofPos.x} y={proofPos.y} w={proofW} h={proofH} rot={proofPos.rot} sheet={P.sheet} t={tProof} /> : null}
 
-      {/* the marker brand's mark: the BU highlighter block, small, at the top of the words column (never bottom right) */}
+      {/* the marker brand's mark: the highlighter block with the channel's letters, small, at the top of the words column (never bottom right) */}
       {p.direction === 'marker' ? (
         <div style={{position: 'absolute', left: col.x + col.w - 78, top: 38, width: 78, height: 56}}>
           <div style={{position: 'absolute', left: 0, top: 2, width: 78 * tMark, height: 50, background: MARKER_YELLOW, transform: 'rotate(-4deg)', transformOrigin: '0 50%'}} />
           <div style={{position: 'absolute', left: 0, top: 24, width: 78 * tMark, height: 7, background: '#e0b800', opacity: 0.55, transform: 'rotate(-4deg)', transformOrigin: '0 50%'}} />
-          <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: uCond, fontSize: 43, lineHeight: 1, color: '#111', letterSpacing: 0.5, opacity: tMark}}>BU</div>
+          <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: uCond, fontSize: 43, lineHeight: 1, color: '#111', letterSpacing: 0.5, opacity: tMark}}>{CHANNEL_MARK}</div>
         </div>) : null}
 
       {/* small brand detail */}

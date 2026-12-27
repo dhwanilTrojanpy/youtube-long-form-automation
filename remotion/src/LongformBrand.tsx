@@ -5,13 +5,14 @@
 // Each direction has an avatar, a banner, a watermark, a 3 s end logo and a thumbnail look (PrintThumb.tsx).
 // Nothing here changes the live brand (Brand.tsx / brandPick.ts). Rendered by tools/longform_brand.py.
 import React from 'react';
+import {CHANNEL_MARK, CHANNEL_NAME, CHANNEL_TAGLINE, WORD_1, WORD_2} from './channelBrand';
 import {AbsoluteFill, Composition, Easing, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {measureText} from '@remotion/layout-utils';
 import {uCond, uDisplay, uSerif, uType} from './longformFonts';
 import {Direction, MarkerStroke, PaperBg, PrintThumb, PrintThumbProps, useLongformFonts} from './PrintThumb';
 
-export const TAGLINE = 'The story behind the story.';
-export const NAME = 'Your Channel';
+export const TAGLINE = CHANNEL_TAGLINE;
+export const NAME = CHANNEL_NAME;
 
 export const UB = {
   folded: {paper: '#efe5cd', sheet: '#f6efdc', desk: '#e3d6b8', ink: '#1b1916', accent: '#c4281c', accentDark: '#8f1b12'},
@@ -62,23 +63,23 @@ export const StampMark: React.FC<{size: number; color?: string; wear?: number; s
         <circle cx={100} cy={100} r={95} fill="none" stroke={color} strokeWidth={6} />
         <circle cx={100} cy={100} r={87.5} fill="none" stroke={color} strokeWidth={1.6} />
         <circle cx={100} cy={100} r={59} fill="none" stroke={color} strokeWidth={2.6} />
-        <text fontFamily={uCond} fontSize={20.5} letterSpacing={2.8}><textPath href={`#${id}t`} startOffset="50%" textAnchor="middle">YOUR CHANNEL</textPath></text>
+        <text fontFamily={uCond} fontSize={20.5} letterSpacing={2.8}><textPath href={`#${id}t`} startOffset="50%" textAnchor="middle">{CHANNEL_NAME.toUpperCase()}</textPath></text>
         <text fontFamily={uCond} fontSize={12.2} letterSpacing={2.5}><textPath href={`#${id}b`} startOffset="50%" textAnchor="middle">THE STORY BEHIND THE STORY</textPath></text>
         <circle cx={25} cy={100} r={3.4} /><circle cx={175} cy={100} r={3.4} />
-        <text x={100} y={131} textAnchor="middle" fontFamily={uCond} fontSize={84} letterSpacing={1}>BU</text>
+        <text x={100} y={131} textAnchor="middle" fontFamily={uCond} fontSize={84} letterSpacing={1}>{CHANNEL_MARK}</text>
       </g>
     </svg>
   );
 };
 
-/** The marker mark: BU in the condensed face on one highlighter stroke. */
+/** The marker mark: the channel's letters in the condensed face on one highlighter stroke. */
 // The mark is the brand and is the same in every video whatever its colour theme (owner, 2026-12-23): brand yellow,
 // black letters, same shape. `flat` draws the stroke opaque for a dark frame or a photo (a highlighter cannot multiply onto black).
 export const MarkerMark: React.FC<{size: number; reveal?: number; seed?: string; color?: string; ink?: string; flat?: boolean}> = ({size: S, reveal = 1, seed = 'mk', color = UB.marker.accent, ink = UB.marker.ink, flat}) => (
   <div style={{position: 'relative', width: S, height: S}}>
     <MarkerStroke w={S * 0.80} h={S * 0.50} color={color} seed={seed} reveal={reveal} style={{left: S * 0.10, top: S * 0.27, transform: 'rotate(-4deg)', ...(flat ? {mixBlendMode: 'normal'} : {})}} />
     <svg width={S} height={S} viewBox={`0 0 ${S} ${S}`} style={{position: 'absolute', inset: 0}}>
-      <text x={S * 0.5} y={S * 0.705} textAnchor="middle" fontFamily={uCond} fontSize={S * 0.56} fill={ink} letterSpacing={S * 0.012}>BU</text>
+      <text x={S * 0.5} y={S * 0.705} textAnchor="middle" fontFamily={uCond} fontSize={S * 0.56} fill={ink} letterSpacing={S * 0.012}>{CHANNEL_MARK}</text>
     </svg>
   </div>
 );
@@ -143,7 +144,7 @@ export const UBWatermark: React.FC<DirProps> = ({direction}) => {
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', left: 5, top: 26, width: 140, height: 98, background: UB.marker.accent, transform: 'rotate(-4deg)'}} />
-      <svg width={150} height={150} style={{position: 'absolute'}}><text x={75} y={108} textAnchor="middle" fontFamily={uCond} fontSize={86} fill={UB.marker.ink} letterSpacing={2}>BU</text></svg>
+      <svg width={150} height={150} style={{position: 'absolute'}}><text x={75} y={108} textAnchor="middle" fontFamily={uCond} fontSize={86} fill={UB.marker.ink} letterSpacing={2}>{CHANNEL_MARK}</text></svg>
     </AbsoluteFill>
   );
 };
@@ -214,7 +215,7 @@ export const UBBanner: React.FC<DirProps> = ({direction}) => {
           <PaperBg color={C.sheet} w={lw} h={lh} seed="bcl" fibres={50} strength={0.8} />
           <div style={{position: 'absolute', left: 0, top: 0, width: lw, height: 30, background: C.accent}} />
           <div style={{position: 'absolute', left: 56, top: 64, fontFamily: uType, fontSize: 26, letterSpacing: 8, color: 'rgba(29,27,24,0.6)'}}>FILE</div>
-          <div style={{position: 'absolute', left: 54, top: 104, fontFamily: uType, fontSize: 98, lineHeight: 1.1, letterSpacing: 1, color: C.ink, whiteSpace: 'nowrap'}}>YOUR CHANNEL</div>
+          <div style={{position: 'absolute', left: 54, top: 104, fontFamily: uType, fontSize: 98, lineHeight: 1.1, letterSpacing: 1, color: C.ink, whiteSpace: 'nowrap'}}>{CHANNEL_NAME.toUpperCase()}</div>
           <div style={{position: 'absolute', left: 56, right: 56, top: 226, height: 2, background: 'rgba(29,27,24,0.55)'}} />
           <div style={{position: 'absolute', left: 56, top: 250, fontFamily: uType, fontSize: 38, color: C.ink, whiteSpace: 'nowrap'}}>{TAGLINE}</div>
         </div>
@@ -299,7 +300,7 @@ export const UBEndLogo: React.FC<DirProps> = ({direction}) => {
           <StampMark size={400} wear={0.7} seed={11} />
         </div>
         <div style={{position: 'absolute', left: 0, right: 0, top: 618, textAlign: 'center', fontFamily: uType, fontSize: 136, lineHeight: 1.1, color: C.ink, whiteSpace: 'nowrap', letterSpacing: interpolate(w, [0, 1], [16, 2]),
-          opacity: interpolate(w, [0, 0.6], [0, 1], clamp), transform: `translateY(${(1 - w) * 20}px)`}}>YOUR CHANNEL</div>
+          opacity: interpolate(w, [0, 0.6], [0, 1], clamp), transform: `translateY(${(1 - w) * 20}px)`}}>{CHANNEL_NAME.toUpperCase()}</div>
         <div style={{position: 'absolute', left: 0, right: 0, top: 800, textAlign: 'center', fontFamily: uType, fontSize: 48, color: C.ink, whiteSpace: 'pre'}}>
           <span>{TAGLINE.slice(0, typed)}</span><span style={{opacity: 0}}>{TAGLINE.slice(typed)}</span>
         </div>
@@ -317,7 +318,7 @@ export const UBEndLogo: React.FC<DirProps> = ({direction}) => {
 
 // ---------- the marker brand inside the videos (owner's pick, 2026-12-23) ----------
 
-/** Corner mark: the BU highlighter block, small, bottom left. The stroke is drawn once when it appears. */
+/** Corner mark: the highlighter block with the channel's letters, small, bottom left. The stroke is drawn once when it appears. */
 export const MarkerBug: React.FC<{size?: number; color?: string; colorDark?: string; ink?: string}> = ({size = 92, color, colorDark, ink}) => {
   const f = useCurrentFrame();
   const reveal = interpolate(f, [0, 12], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
@@ -327,7 +328,7 @@ export const MarkerBug: React.FC<{size?: number; color?: string; colorDark?: str
       <div style={{position: 'absolute', left: 0, top: size * 0.03, width: size * reveal, height: size * 0.64, background: C.accent, transform: 'rotate(-4deg)', transformOrigin: '0 50%'}} />
       <div style={{position: 'absolute', left: 0, top: size * 0.33, width: size * reveal, height: size * 0.09, background: C.accentDark, opacity: 0.55, transform: 'rotate(-4deg)', transformOrigin: '0 50%'}} />
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: size * 0.7, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: uCond, fontSize: size * 0.56, lineHeight: 1, color: C.ink, letterSpacing: size * 0.012,
-        opacity: interpolate(f, [8, 14], [0, 1], clamp)}}>BU</div>
+        opacity: interpolate(f, [8, 14], [0, 1], clamp)}}>{CHANNEL_MARK}</div>
     </div>
   );
 };

@@ -86,7 +86,7 @@ From 66 thumbnails of 11 channels (OURS, `research/packaging/THUMBNAIL_STUDY.md`
 8. **Contrast.** Words are near-white on dark or near-black on light. Never accent on accent. The tool's `contrast_at_168` must be 0.20 or more.
 9. **Readable at 168 x 94.** Look at the check sheet (`output/previews_and_tests/thumb_phone_check.png`). Every word must read at 168 wide. Anything that does not read at that size is removed, unless it is the proof item, which must still read as "a real page".
 10. **Colour follows the video.** Palette = one accent from the story + paper white + near-black. Not always yellow. Not the same accent two videos in a row. The engine's colour theme and the thumbnail use the same accent.
-11. **No logo, no channel name, no "BU" tag.** YouTube puts the avatar beside the title already. The brand shows as one hand-drawn marker stroke, in that video's accent.
+11. **No logo, no channel name, no channel-letters tag.** YouTube puts the avatar beside the title already. The brand shows as one hand-drawn marker stroke, in that video's accent.
 12. **Variety.** Layout, dominant colour and word shape all differ from the last 3 videos. Three designs per video must differ from each other in layout and in dominant colour (one dark, one accent, one light is a good spread).
 13. **Only real material.** Real licensed photo (credit file beside it), real page capture, frame of public-domain footage. Zero generated pictures.
 14. **A private person is never shown.** No silhouette either.

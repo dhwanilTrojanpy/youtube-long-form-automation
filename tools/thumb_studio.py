@@ -21,7 +21,7 @@ heavy condensed face and one small real item as proof. Drawn by remotion/src/Pri
    "subject_file": "projects/<slug>/assets/face.jpg"   or   "subject_wiki": "Wikipedia article title" (its free lead image),
    "proof_file": "projects/<slug>/assets/headline.png",  "proof_crop": [0, 0, 1, 0.45]   (optional: left, top, right, bottom as fractions),
    "words": "The *last* captain",   "accent": "#c4281c",   "paper": "cream" | "grey",   "layout": "left" | "right" | "panels",
-   "tag": "THE FULL STORY" (optional),  "direction": "folded" | "casefile" | "marker" (brand look; Your Channel defaults to "marker": grey paper, yellow stroke, BU mark),  "pick": "B" (optional),
+   "tag": "THE FULL STORY" (optional),  "direction": "folded" | "casefile" | "marker" (brand look; Your Channel defaults to "marker": grey paper, yellow stroke, channel mark),  "pick": "B" (optional),
    "variants": [{"words": "...", "layout": "panels", "accent": "#2340c7"}, ...]}
 Besides thumbnail_A/B/C.png and thumbnail_long.png it writes output/title_card_art.png: the chosen design drawn again at
 1920x1080 (the video's late title card uses the thumbnail artwork). "method": "classic" forces the older look.

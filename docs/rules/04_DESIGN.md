@@ -41,7 +41,7 @@ How to read it:
 ### 1.4 Layers and shadows
 | # | Rule | Why | Source |
 |---|---|---|---|
-| 1.4.1 | Layer order, back to front: desk or paper, background photo, documents, windows and photos on the desk, cards and charts, highlights and marker strokes, labels and source lines, captions, BU bug. | A fixed order stops captions and labels hiding under pictures. | Ours |
+| 1.4.1 | Layer order, back to front: desk or paper, background photo, documents, windows and photos on the desk, cards and charts, highlights and marker strokes, labels and source lines, captions, channel bug. | A fixed order stops captions and labels hiding under pictures. | Ours |
 | 1.4.2 | One light for the whole channel: shadow falls down and right. Card on desk: offset 0/8 px, blur 24 px, black 25%. Lifted item: 0/16, blur 40, 30%. No other shadow values. | Mixed shadows break the "real desk" look. Figure and ground need to be clear. | [IxDF Gestalt][ixdf] |
 | 1.4.3 | At most 3 depth levels in one frame (desk, item, item on top). | More levels turn into clutter. | [Tufte data-ink][tufte] |
 | 1.4.4 | Tilt of paper items: 0 to 3 degrees. Only one item per frame may tilt more (to 6 degrees). Text meant to be read tilts 2 degrees at most. | Tilt adds life but costs legibility. | Ours |
@@ -54,7 +54,7 @@ How to read it:
 | Heading or title strip | background photo away from faces | a face, an item on a board, another heading |
 | Highlight or marker stroke | the exact words it marks | neighbouring words, a face |
 | Photo on a board | the desk, 10% of a neighbour's corner | a neighbour's face or caption, the frame edge (keep all four corners on screen) |
-| BU bug | desk, background | any text, a face, a chart mark |
+| channel bug | desk, background | any text, a face, a chart mark |
 
 ---
 
@@ -453,7 +453,7 @@ Shorts were taken out of the workflow on 2026-12-26 (owner). Archived rules: (ar
 ### 12.5 End card (last 600 frames)
 | # | Rule | Why | Source |
 |---|---|---|---|
-| 12.5.1 | Layout on the theme paper: left, a 16:9 slot for the next video at x 96 to 864, y 250 to 682 (768x432), drawn as an empty paper frame with "WATCH NEXT" above it; right, a round slot for subscribe, 300 px across, centred at (1380, 420); the BU wordmark and tagline under it at y 640 to 760; the three tags along y 820 to 880. | End screen elements can only be placed in the last 5 to 20 s; up to 4 elements at 16:9. The slots are ours; set the elements in YouTube Studio to sit on them. | [YouTube end screens][yt-end] |
+| 12.5.1 | Layout on the theme paper: left, a 16:9 slot for the next video at x 96 to 864, y 250 to 682 (768x432), drawn as an empty paper frame with "WATCH NEXT" above it; right, a round slot for subscribe, 300 px across, centred at (1380, 420); the channel wordmark and tagline under it at y 640 to 760; the three tags along y 820 to 880. | End screen elements can only be placed in the last 5 to 20 s; up to 4 elements at 16:9. The slots are ours; set the elements in YouTube Studio to sit on them. | [YouTube end screens][yt-end] |
 | 12.5.2 | Nothing we draw sits inside the two slots. No captions on the end card after the ask. | YouTube's elements cover whatever is there. | [YouTube end screens][yt-end] |
 | 12.5.3 | The slots are fully drawn and still by frame 30 of the end card. Music continues to the last frame and fades over the final 45. | Viewers need time to choose. | Ours |
 | 12.5.4 | The end logo animation (3 s) plays inside the wordmark area as the last thing. | The channel watermark and cards are hidden by YouTube during the end screen, so our own mark closes it. | [YouTube end screens][yt-end] |
@@ -486,7 +486,7 @@ Shorts were taken out of the workflow on 2026-12-26 (owner). Archived rules: (ar
 15. If there is a chart: zero baseline, direct labels, unit, heading that states the point, source and date, 5 marks or fewer?
 16. If there is a number, is it the true final value (no count-up value on screen)?
 17. Are all colours from the video's theme, with accents on 10% of the frame or less and one accent doing the pointing?
-18. Is the BU bug the unchanged brand mark, in its box, with nothing touching it?
+18. Is the channel bug the unchanged brand mark, in its box, with nothing touching it?
 19. Do edges line up on the grid, with gaps from the spacing set, and labels next to what they name?
 20. Is the frame one finished layout (not two shots mixed mid-fade, nothing half wiped, no bare heading on empty paper)?
 21. Is any honesty mark that applies present and readable (as reported, file photo with year, news excerpt, illustrative)?
@@ -587,7 +587,7 @@ Notes on the sources:
 
 ## 12.5.1a No empty slots on the end card (owner, 2026-12-23)
 
-Rule 12.5.1's watch-next frame and round subscribe slot are drawn **only when a real video of ours exists to fill them**: set `"watch_next": true` on the end card and name the video in the upload sheet. Otherwise the end card has no slots: the closing line, the BU mark and the three ask tags fill the frame (this is the default in `EndCard`). No frame of any video may show an empty placeholder box.
+Rule 12.5.1's watch-next frame and round subscribe slot are drawn **only when a real video of ours exists to fill them**: set `"watch_next": true` on the end card and name the video in the upload sheet. Otherwise the end card has no slots: the closing line, the channel mark and the three ask tags fill the frame (this is the default in `EndCard`). No frame of any video may show an empty placeholder box.
 
 ## Documentary effects toolkit (owner, 25 Dec 2026)
 

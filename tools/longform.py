@@ -22,7 +22,7 @@ still with small text set into the picture), behindtext (a huge word behind the 
 title or closing reveal in one of REVEAL_STYLES; latetitle takes the same "style"), and "style": "inpicture" on bignumber
 and statement. docs/rules/04_BUILD.md, "Story kinds" and "Reveal styles".
 Look: script.look = {"theme": "<name>", "variant": {...}}; `python tools/longform.py look projects/<slug>` picks one that
-differs from the last videos (research/longform_themes_used.md). The BU mark is the same in every video. A scene may instead be an opening engine spec
+differs from the last videos (research/longform_themes_used.md). The channel mark is the same in every video. A scene may instead be an opening engine spec
 ({"engine": "A" | "C" | "D" | "E" | "case", ...}; tools/longform_opening.py, docs/rules/04_BUILD.md "Opening engines").
 Handovers between layouts are chosen per pair of shots (pick_transitions). Second Channel never comes through this file.
 """
@@ -160,7 +160,7 @@ def log_look(slug, look, when=None):
     rows = [r for r in looks_used() if r["slug"] != slug] + [{"date": when or date.today().isoformat(), "slug": slug, **row}]
     head = ["# Looks used by Your Channel videos", "",
             "Every video takes its own colour theme and its own variant bundle; two videos in a row never share a theme or the same",
-            "combination (docs/rules/04_STYLE.md, \"One look per video\"). The BU mark is the same in all of them. Written by tools/longform.py when a",
+            "combination (docs/rules/04_STYLE.md, \"One look per video\"). The channel mark is the same in all of them. Written by tools/longform.py when a",
             "long video is rendered; `python tools/longform.py look projects/<slug>` picks the next one from this file.", "",
             "Convention: the last column, `reveal`, is the title / closing reveal the video used (depth, press, redact, board, split or",
             "assemble; docs/rules/04_BUILD.md, \"Reveal styles\"). It is never the same as the video before. Rows without it used assemble.", "",
@@ -2929,7 +2929,7 @@ def build_long(project, script, cfg, preview=False, log=print):
         chunks = []
     video = out / f"LONG_{slug}{sfx_}.mp4"
     render.Captions({"duration": dur, "scenes": [{"index": 0, "start": 0, "end": dur, "words": words}]}, "long", 1920, 1080).srt(video.with_suffix(".srt"))
-    # a video that closes on its end card (BU mark, like / share / subscribe) needs no second logo after it
+    # a video that closes on its end card (channel mark, like / share / subscribe) needs no second logo after it
     ends_on_card = bool(shots) and shots[-1]["kind"] == "endcard"
     end_logo = round(dur, 2) if part.get("end_logo", not ends_on_card) else None
     total = dur + (END_LOGO_S if end_logo is not None else 0)
