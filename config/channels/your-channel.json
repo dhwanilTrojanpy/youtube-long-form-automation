@@ -1,0 +1,200 @@
+{
+ "channel_name": "Your Channel",
+ "handle_suggestion": "@YourChannel",
+ "niche_key": "news_explained",
+ "positioning": "The real story behind the events the world followed, told in simple words: who did what, how a person rose or fell, what happened behind the scenes. Any region, recent or older. Four buckets: power, money, sports and fame. People and power, never how a thing is built. Cinematic and gripping, every claim shown with its source.",
+ "voice": "cb:nc_S1",
+ "theme": "news",
+ "animation_style": "real-material collage (owner, 2026-12-23): real clips in a framed window with source and date, real headlines and pages with a highlight, cut-out portraits with name cards, charts, maps and node diagrams that build one element at a time. Rules: docs/rules/04_STYLE.md. The old data-room 3D look is retired for this channel.",
+ "shorts_enabled": false,
+ "formats": {
+  "deep_dive": "The real story behind one event; length follows the story (often 15-30 min, longer or a series when the story needs it). Every minute must earn its place."
+ },
+ "schedule": {
+  "long_per_week": 1,
+  "shorts_per_week": 0
+ },
+ "playlists": {
+  "power": "Power",
+  "money": "Money",
+  "sports": "Sports",
+  "fame": "Fame",
+  "tech": "Tech and AI",
+  "world": "World",
+  "science": "Science and Space"
+ },
+ "news_rules": [
+  "Pick stories from tools/news_radar.py: only 'confirmed' (3+ independent outlets). Green and amber are fine. Red (tragedy, violence, abuse cases) only with the owner's OK and in sensitive mode. Older events are allowed when something brings them back or the public record is rich (court files, official reports, hearings, archived articles).",
+  "Wait for facts: for breaking events, publish only what at least 2 reliable outlets or a primary source confirm; say clearly what is not yet known.",
+  "Original reporting value every time: our own explanation, context, timeline, numbers and 'what happens next' - never read headlines or articles aloud (reused-content rule).",
+  "Real articles may be shown: a cropped capture of the real headline with the outlet name, the date and the key line highlighted, credited on screen, a few seconds each and always under our own narration. No outlet logos used as decoration. TV news clips are allowed (owner, 2026-12-23, 9:40 AM ET: \"you can use the tv news videos to make it more interesting\"). How: short excerpts only, 10 s or less each (15 s hard limit), taken from the broadcaster's own official channel or site, source and date on screen, our narration before and after it, never cut or dubbed so a person seems to say something they did not. Broadcaster excerpts stay under about 20% of the running time and are never the backbone: official, public-domain and free-licence material still comes first. Each excerpt is listed in sources.md as 'news excerpt, not licensed, used for commentary'. The broadcaster's own banner stays in the picture, never cropped out. No full segments, no music performances, no sports match footage. All moving footage together stays at 45% of the running time or less. Each excerpt is logged in sources.md with outlet, programme, date, address and time code. If a clip cannot be fetched cleanly (bot check, sign-in wall, rate limit), use the headline or an official source instead and note it. This carries copyright-claim risk the owner accepted; news-agency still photos are still not used.",
+  "No election claims, medical advice or financial advice. Elections and wars: context and facts only, no predictions or sides.",
+  "Every video description lists the sources with links.",
+  "Correct mistakes in a pinned comment within 24 h.",
+  "Keep everything (owner, 2026-12-23): every page, document, picture and video used in research or in the video is downloaded and saved in the video's own folder `projects/<slug>/reference/` (pages/, documents/, video/, photos/) with a line in `reference/INDEX.md` (what it is, address, date fetched, licence or 'news excerpt'), so it can be used again later. Full source videos are kept there; the cut excerpts live in assets/. The reference folder is never uploaded."
+ ],
+ "audience": [
+  "US",
+  "CA",
+  "UK",
+  "AU",
+  "IN"
+ ],
+ "audience_rule": {
+  "decided": "owner, 2026-12-26 (decision card: \"Worldwide, with some Indian stories\")",
+  "rule": "The channel is made for a worldwide English-speaking audience. About two worldwide stories for every Indian one. Every video is in English and told so that anyone can follow: explain local terms, bodies and names in a few words (for example RBI = India's central bank, 1 lakh = 100,000 rupees). Hindi, Gujarati and other translated titles and captions are extras, not a change of audience."
+ },
+ "category": "News & Politics or Education (Education gets fewer news restrictions; test both)",
+ "brand": {
+  "tagline": "The story behind the story.",
+  "logo": "A sheet of paper whose corner folds open, cyan on deep navy, pink dot",
+  "palette": {
+   "bg": "#060b1a",
+   "panel": "#0c1630",
+   "ink": "#eaf2ff",
+   "primary": "#3ef0ff",
+   "accent": "#ff2e88"
+  },
+  "fonts": {
+   "headings": "Bebas Neue",
+   "body": "Montserrat",
+   "data": "JetBrains Mono"
+  },
+  "sting": "2.4 s logo build after every cold open (BrandSting)",
+  "bug": "logo + name, bottom right, all videos",
+  "trust_devices": [
+   "CONFIRMED / NOT YET KNOWN / DISPUTED tags on claims",
+   "Case-file documents with the key line highlighted",
+   "'Where this comes from' sources card near the end",
+   "Corrections in a pinned comment within 24 h"
+  ],
+  "signature_segments": [
+   "The fold: the one-line takeaway",
+   "What it changes for you",
+   "How to read the next headline: 3 questions"
+  ],
+  "verbal": {
+   "open_after_hook": "This is Your Channel. ",
+   "close": "That was the story. See you next week."
+  },
+  "thumbnail": "logo bottom left, Bebas/Space Grotesk words, one yellow highlight word, cyan grid",
+  "pending": "Owner picked the MARKER direction on 2026-12-23 (black condensed wordmark, one yellow highlighter stroke, tagline 'The story behind the story.'). Files: channel_art/options/marker/. Use it in every video. The avatar and banner on YouTube are uploaded by the owner or when he asks."
+ },
+ "skip_image_sources": [
+  "The Metropolitan Museum of Art"
+ ],
+ "sensitive_mode": [
+  "Owner approves each sensitive story before production.",
+  "Facts only, from court records, official documents and 3+ reliable outlets; link them all.",
+  "Say 'alleged' / 'accused' unless there is a conviction or official finding. Name only people named in official records, and say what the record does and does not show.",
+  "No graphic pictures or descriptions; no victims' faces or names unless they chose to be public.",
+  "No speculation, no conspiracy claims, no blame beyond the record. Cinematic music and tension are allowed, but never over victims, graphic moments or a death.",
+  "Title and thumbnail stay factual: no shock words, no victims.",
+  "Expect limited ads on these videos; make them for reach and trust, not revenue."
+ ],
+ "topic_rules": [
+  "Never the same topic twice unless it is a planned series (script 'series' with the same name).",
+  "Rotate buckets: do not pick the same bucket (power, money, sports, fame) more than twice in a row.",
+  "Prefer stories with a high coverage gap: very famous, few good videos (news_radar --youtube, --gap).",
+  "Every topic is picked from a data table the owner can see (news_radar --youtube / topic_check.py); no pick on opinion alone. (Owner, 2026-12-20)"
+ ],
+ "music_style": "longform",
+ "real_media_rules": [
+  "If a real, free-to-use photo or film of the person, place or event exists, it goes in the video: put \"wiki\": \"<Wikipedia article title>\" on that scene's visual (verified lead photo), or use a person explainer, cutout or footage.",
+  "Every scene that names a real person shows that person at least once; every scene about a real event shows a real photo of it when one exists.",
+  "Every real clip shows its source and date on screen; every headline, page, post and quote shows its source line. Nothing drawn or staged is passed off as real: label it (File representation, Illustrative example).",
+  "No AI-made faces of real people. No news-agency still photos. TV news clips: short excerpts allowed, see news_rules (owner, 2026-12-23). Article captures follow news_rules.",
+  "No AI-made pictures or clips on this channel (owner, 2026-12-23). Where no camera recorded a scene, use a map, a document, a quote card or a small flat diagram."
+ ],
+ "animation_standard": {
+  "approved": "2026-12-23 (owner: real footage, real headlines, real videos; no simple animation with a voice behind it, no AI pictures)",
+  "drawn_style": "collage",
+  "model_clips_per_long_video": [
+   0,
+   0
+  ],
+  "ai_pictures": "none",
+  "rules": "docs/rules/04_STYLE.md and docs/ANIMATION.md"
+ },
+ "edit_style": "docs/rules/04_STYLE.md, built from video_reference/STYLE_GUIDE.md, trailer_reference/TRAILER_BRIEF.md and dont_like_videos/AVOID_BRIEF.md.",
+ "source_mix_targets": {
+  "real_footage_clips_photos": "45-55% of running time",
+  "real_documents_headlines_posts_quotes": "10-15%",
+  "made_graphics": "25-35%",
+  "ai_made": "0",
+  "narrator_over_still": "0",
+  "check": "dont_like_videos/AVOID_BRIEF.md section E, on our own render"
+ },
+ "music_note": "Collage videos: low steady bed, real clip sound in the gaps, small effects on arriving elements. Chaptered stories: a cue per chapter, music rises 12 dB or more in voice gaps. Opening loud and bass-heavy, clean stop at the title. Until tools/music.py has the 'longform' style, fall back to 'pulse'.",
+ "workflow": {
+  "plan": "/longform-story (topic, script, voice sheet, edit plan, packaging)",
+  "fact_check": "/fact-check-story before narration and before upload; must PASS",
+  "build": "/make-video with the collage kit",
+  "status_file": "docs/LONGFORM_BUILD_STATUS.md: the automatic cycle makes no Your Channel video until it says READY"
+ },
+ "story_rules": "docs/rules/02_STORYTELLING.md (owner, 2026-12-23). Standing rules for every video: storytelling rules, three video kinds, trailer opening, say it then show it, endings. It wins on story.",
+ "video_kinds": {
+  "rule": "Every video is one of these three kinds, chosen at the topic step (docs/rules/02_STORYTELLING.md part 5). Two videos in a row are not the same kind unless the story demands it, with the reason written in TOPIC.md. Never three in a row.",
+  "full_story": {
+   "name": "The Full Story",
+   "use_when": "an event or saga with many players and a clear order in time",
+   "length_min": "15-35",
+   "opening": "trailer opening, 60-100 s, title late, silence after",
+   "chapter_cards": "yes: 5-9 named chapters, names of 1-3 words from the story, never plain 'Part 1'",
+   "say_then_show_per_10_min": "6-9",
+   "music": "cinematic, a cue per chapter, hits on turns",
+   "ending": "the reckoning: question answered, what is not known, refrain closed, the ask"
+  },
+  "case": {
+   "name": "The Case",
+   "use_when": "one question or thesis that evidence can answer",
+   "length_min": "9-15",
+   "opening": "question cold open, 45-60 s, 5 exhibit flashes, title is the question by 60 s",
+   "chapter_cards": "none: continuous, small lower-third stamps at each evidence turn",
+   "say_then_show_per_10_min": "4-6",
+   "music": "investigative pulse, one bed that tightens at each turn, few hits",
+   "ending": "the verdict with its limits: the opening question in the same words, our answer as opinion, the ask"
+  },
+  "profile": {
+   "name": "The Profile",
+   "use_when": "one person's arc, and we hold 8 or more usable clips of their own recorded words",
+   "length_min": "12-25",
+   "opening": "turning-points trailer led by the person's own voice, 45-90 s, the name as the late title",
+   "chapter_cards": "no numbered chapters: a small stamp per turning point with the year and 2-4 of their own words",
+   "say_then_show_per_10_min": "9-12",
+   "music": "warmer, one theme that returns at each turning point, thin under their voice",
+   "ending": "the portrait: their own voice last, then the closing line, the ask"
+  },
+  "history": [
+   {
+    "project": "example-founder-story",
+    "kind": "full_story",
+    "date": "2026-12-23"
+   }
+  ]
+ },
+ "trailer_opening": {
+  "length_s": "45-100",
+  "line_words": "most lines 3-8, none over 12",
+  "narrator_share": "under half the running time; music and real voices carry the rest",
+  "coming_up_flashes": "5-7, each tied to a real later scene id, each with an on-screen word, in story order",
+  "then": "one central question (12 words or fewer), the title late, 1-2 s of silence",
+  "spec": "docs/rules/02_STORYTELLING.md part 6"
+ },
+ "say_then_show": {
+  "rule": "The narrator's line sets the clip up and ends; the real clip of the person saying or doing it plays at once with its own sound, 3-10 s, source and date on screen; words never cut so the meaning changes; narration picks up from its last word and does not repeat it.",
+  "per_10_min": {
+   "full_story": "6-9",
+   "case": "4-6",
+   "profile": "9-12"
+  },
+  "no_recording": "show the real document or a quote card, labelled with source, date and 'read by the narrator' or 'as reported'; never a synthetic voice or an actor",
+  "spec": "docs/rules/02_STORYTELLING.md part 4"
+ },
+ "ending_rule": {
+  "long_video": "payoff (the opening question answered in its own words, what is not known), a closing line that returns to the refrain, then one like / share / subscribe sentence in the narrator's voice, specific to the story, not begging, over a designed end card held 8-15 s",
+  "fixed_close_line": "brand.verbal.close is no longer spoken (2026-12-23); the story-specific ask is the last spoken sentence",
+  "spec": "docs/rules/02_STORYTELLING.md part 8"
+ },
+ "reference_folder": "projects/<slug>/reference/ : Keep everything (owner, 2026-12-23): every page, document, picture and video used in research or in the video is downloaded and saved in the video's own folder `projects/<slug>/reference/` (pages/, documents/, video/, photos/) with a line in `reference/INDEX.md` (what it is, address, date fetched, licence or 'news excerpt'), so it can be used again later. Full source videos are kept there; the cut excerpts live in assets/. The reference folder is never uploaded."
+}

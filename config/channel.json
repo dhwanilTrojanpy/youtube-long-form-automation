@@ -1,0 +1,66 @@
+{
+ "_comment": "Defaults for every channel. A file in config/channels/ overrides these for one channel.",
+ "channel_name": "Your Channel",
+ "niche": "The real story behind events the world followed: power, money, sports, fame",
+ "audience": "English speakers in the US, Canada and UK (highest ad rates). Upload 9-11 AM Eastern.",
+ "voice": "cb:am_michael",
+ "voice_alternatives": [
+  "am_michael",
+  "am_onyx",
+  "bm_lewis",
+  "af_heart"
+ ],
+ "speed": 1.0,
+ "category": "Education",
+ "image_priority": [
+  "archive",
+  "ai",
+  "procedural"
+ ],
+ "keyless_ai_images_per_video": 4,
+ "ai_style": "cinematic documentary still, dramatic lighting, rich detail, muted film colours, 35mm, no text",
+ "music_db": -19,
+ "long_video_target_minutes": [
+  8,
+  12
+ ],
+ "shorts_enabled": false,
+ "schedule": "Start: 1 long video per week (Tuesday 10 AM Eastern). Go to 2 long per week after the first 4 videos.",
+ "kpi_targets": {
+  "ctr_percent": "4-10 (new channels start ~2-5)",
+  "intro_retention_30s_percent": ">= 65 (YouTube Studio > Analytics > Intro)",
+  "avg_percentage_viewed_long": ">= 35",
+  "shorts_viewed_vs_swiped_percent": ">= 70",
+  "like_rate_percent": ">= niche median in research/niche_scores.json (small channels often reach 2%)",
+  "comment_rate_percent": ">= niche median (about 0.01-0.05%)"
+ },
+ "handle_suggestion": "@YourChannel",
+ "niche_key": "news_explained",
+ "positioning": "Cinematic true stories told like a thriller, every claim shown with its source.",
+ "channel_url": "",
+ "long_engine": "remotion",
+ "voice_female": "cb:af_heart",
+ "source_tags": true,
+ "channels": [
+  "your-channel"
+ ],
+ "skip_image_words": [
+  "tribe",
+  "nude",
+  "naked",
+  "topless",
+  "bare-breast",
+  "corpse",
+  "execution",
+  "patient",
+  "asylum",
+  "lunatic",
+  "mental illness",
+  "photograph of",
+  "portrait of a",
+  "mugshot",
+  "autopsy",
+  "wounded"
+ ],
+ "auto_publish": false
+}
