@@ -25,6 +25,8 @@ One video, start to finish. The procedure is `docs/RULEBOOK.md`; this skill only
 | 12. Upload | only when the owner says so, at the visibility he chooses | `/upload-video` | owner's word; not a duplicate |
 | 13. Feedback | 48 hours and 7 days | `/kpi-brain`, `tools/kpi_engine.py` | findings change the next video, not this one |
 
+**Trend first.** Before choosing anything here, read `docs/TREND_FIRST.md` and apply it: start from what is trending on YouTube now, name three trends with examples and why they move, then find this channel's angle on one. Borrow the mechanism, never a specific video.
+
 ## Rules for the run
 - A step whose gate fails is fixed and run again. It is never skipped.
 - Long jobs (voice, render) go through `tools/supervisor.py` so they resume. One heavy job at a time.

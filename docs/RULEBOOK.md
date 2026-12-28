@@ -36,6 +36,9 @@ Also read: `config/channels/your-channel.json` (the channel's settings and the o
 
 ## Four rules above all sections
 
+**Trend first (read before the four).** `docs/TREND_FIRST.md`: every choice of topic, opening, title, thumbnail, tags or post starts from what is trending on YouTube now, then finds this channel's angle on it.
+
+
 ### A. The fairness rule (absolute)
 
 **No topic, title, thumbnail, line, picture pairing, music choice, description or comment may read as an accusation, or claim more than the record shows.**

@@ -9,6 +9,8 @@ Run from the repo folder on `projects/<slug>/`. Rule file: `docs/rules/10_COMMEN
 
 **You draft. The owner posts.** Nothing in this skill posts, schedules or signs in (rule 10.10.7).
 
+**Trend first.** Before choosing anything here, read `docs/TREND_FIRST.md` and apply it: start from what is trending on YouTube now, name three trends with examples and why they move, then find this channel's angle on one. Borrow the mechanism, never a specific video.
+
 ## What a post is for
 
 A post reaches people who already follow the channel, and sometimes the home feed of people who watched before. Its job is to make the coming video expected, so the first hours bring returning viewers. It is not a second trailer and it cannot rescue a weak title. Do not promise the owner reach from it.

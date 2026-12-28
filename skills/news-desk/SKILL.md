@@ -18,6 +18,8 @@ Channel file: `config/channels/your-channel.json` (read `news_rules` first; they
 7. /make-video with `"channel": "your-channel"`, then compliance, then the owner decides on upload. Description lists all sources.
 Speed target: deep dive on Friday.
 
+**Trend first.** Before choosing anything here, read `docs/TREND_FIRST.md` and apply it: start from what is trending on YouTube now, name three trends with examples and why they move, then find this channel's angle on one. Borrow the mechanism, never a specific video.
+
 ## Unique angle (hard rule)
 Everyone covers the same headline. Before writing, run `tools/angle_finder.py "<story>" angles.json` with 4-6 angles (the question nobody answered, the number nobody charted, what it changes for a normal viewer, the history behind it). Only a PASS angle is made. If none passes, skip the story.
 

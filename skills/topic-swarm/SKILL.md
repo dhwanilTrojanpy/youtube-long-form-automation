@@ -9,6 +9,8 @@ Rules that govern this skill: `docs/rules/01_RESEARCH.md` parts 1.1 to 1.3, `doc
 
 The idea: YouTube's own description of its system is a chain. A video is **shown** to people interested in the topic, **chosen** or passed over, **watched** or left, and the viewer is **satisfied** or not. Each seat of the swarm owns one link of that chain, plus four seats for what the chain does not cover (originality, the channel's shape, proof and fairness, policy). No seat can see the whole picture, on purpose.
 
+**Trend first.** Before choosing anything here, read `docs/TREND_FIRST.md` and apply it: start from what is trending on YouTube now, name three trends with examples and why they move, then find this channel's angle on one. Borrow the mechanism, never a specific video.
+
 ## 1. Radar: two kinds of demand
 Run both, every time. Never pick from memory.
 

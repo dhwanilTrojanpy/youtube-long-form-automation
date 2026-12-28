@@ -14,6 +14,8 @@ Run from the channel folder. This skill plans; /fact-check-story gates; /make-vi
 
 Show the owner after the topic table and again after the script. Nothing is uploaded here.
 
+**Trend first.** Before choosing anything here, read `docs/TREND_FIRST.md` and apply it: start from what is trending on YouTube now, name three trends with examples and why they move, then find this channel's angle on one. Borrow the mechanism, never a specific video.
+
 ## The channel
 The real story behind an event the world was gripped by: who played what game, how a person rose or fell, what happened behind the scenes. Any region, recent or older. Buckets: **power**, **money**, **sports**, **fame**. People and power, never how a thing is built. Told with real footage, real headlines and real documents. Length follows the story.
 

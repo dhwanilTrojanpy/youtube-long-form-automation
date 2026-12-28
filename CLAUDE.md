@@ -3,6 +3,7 @@
 This folder makes long YouTube videos (no Shorts) with a fixed, gated procedure. Read `README.md` for the map.
 
 - **First, every video:** `docs/rules/00_YOUTUBE_PLATFORM_RULES.md`. It beats every creative rule.
+- **Trend first:** every choice of topic, opening, title, thumbnail, tags or post starts from what is trending on YouTube now, then finds this channel's angle on it. Rule and pass-or-fail check: `docs/TREND_FIRST.md`.
 - **The procedure:** `docs/RULEBOOK.md`, one numbered list from topic radar to 48 hours after posting. For each step it names the rule file, the tool or skill, the gate and the file it leaves. Then read the rule file for the step you are on (`docs/rules/`).
 - **Run it:** `/long-form-autopilot` for a whole video. `python pipeline.py list` shows every step; any step runs alone with `python pipeline.py run <step> projects/<slug>`.
 - **Two agent swarms:** `/topic-swarm` picks the topic (eight seats, one per signal YouTube's recommendations follow) and `/review-swarm` reviews the finished file in a loop until it passes. Personas: `agents/`. Settings: `config/swarm.json`.
