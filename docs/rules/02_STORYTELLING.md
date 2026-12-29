@@ -668,3 +668,43 @@ This is the standard for every trailer. **The method is fixed; the look is new e
 - A title wall that sat for ten seconds instead of forming at the very end.
 
 **Build path** (reusable): scene blocks exported from `remotion/src/TrailerKit.tsx` (`Surface, Cam, Print, Doc, Label, Pencil, Ring, Typed, Lift, Scene, TitleWall, Grain`); a props-driven starting point in `remotion/src/TrailerTemplate.tsx`; a staged example in `examples/trailer-demo/`. A new video gets its own scene file and its own look; it imports the blocks and does not reuse a scene.
+
+## What our own numbers say about the opening (28 December 2026)
+
+Measured on the channel's own long videos with YouTube's watch curve (the share of viewers still watching at each point of a video). Nothing here changes "Trailer: the approved method" above. The 80 to 90 second trailer, its lines, scenes, music and ending stay as they are. These rules say what the first 30 seconds of that trailer have to do, and what comes straight after the title.
+
+Each rule carries its evidence: **measured** (seen in our numbers on enough views), **weak** (seen in our numbers, on too few views to rely on) or **judgement** (follows from how YouTube plays and measures videos, not yet seen in our numbers).
+
+### What was measured
+
+Three long videos had a curve. Two had none (one had too few views, one was too new). The three curves rest on 14, 23 and 40 counted views, so every number below is **weak** evidence. A curve has 100 points. On a video of 13 to 20 minutes one point covers 8 to 12 seconds, so nothing finer than that can be read from it, and "second 5" or "second 10" cannot be told apart.
+
+| Point in the video | Still watching (range over the three videos) |
+|---|---|
+| The first point (the first 8 to 12 s) | 97 to 107% |
+| The second point (15 to 25 s) | 65 to 71% |
+| About 30 s | 42 to 57% |
+| About 60 s | 36 to 48% |
+| The end of the trailer (90 to 99 s) | 28 to 43% |
+| About 25 s after the title | 18 to 30% |
+
+- **The steepest drop is the same in all three:** between the first point and the second. About a third of the viewers leave between roughly second 10 and second 25.
+- **About half are gone by second 35 to 40.** From there to the title, 50 more seconds, the trailer loses about 13 more in every 100. So the loss sits in the first 30 seconds. The numbers so far do not point at the trailer's length.
+- **What was on screen in the steepest drop:** in one video, 20 seconds about earlier holders of an office before the person in the title appeared; in one, 7 seconds of wide file footage with no narration; in one, a news excerpt that repeated the narrator, then a full page of small print. The video that showed and named the title's person from second 0 lost the same third as the one that waited 21 seconds. So the numbers do not say that the right face is enough. They say that seconds 10 to 25 are where viewers decide.
+- **Which views are counted.** YouTube counts "views" and "engaged views". The curve is worked out on engaged views only, and the average view duration appears to be too. About half of the counted views (102 of 188 over four videos) were not engaged views; on the most-viewed video most views came from the subscriptions feed. Those viewers left before the curve begins. Dividing watch time by all views gives a much shorter figure than the average view duration shown in YouTube Studio. Always say which one is meant.
+
+### The rules
+
+| # | Rule | Evidence |
+|---|---|---|
+| O1 | **Seconds 0 to 10 show what was promised.** The picture shows the person or the event that is on the title and the thumbnail, and the first lines are about that same event. The lines may still hold the name back (role before name). The picture does not hold back the face, the mark or the place. | Judgement. YouTube's own guidance reads the share still watching at 30 seconds as a sign of whether the video matched its title and thumbnail. Our numbers are too few to separate the two cases. |
+| O2 | **A new picture and a new piece of the story by about second 10, and again before second 30.** Neither is set-up, background, a restated hook, a logo or a date. The pattern that opens the trailer is over by second 10, and the one who breaks it is on screen. | Weak. The steepest drop of all three videos sits right after the first point. |
+| O3 | **Nothing slow between second 10 and second 30.** No stretch over 4 seconds without a new line or a real voice. No wide shot that is only held. No full page of small print: the proof is the marked words, large. No excerpt that says again what the narrator just said. The longer gaps for music belong after second 30. | Weak. These were on screen in the steepest drop. |
+| O4 | **The first 30 seconds make sense with the sound off.** The key words of every line are in the picture (text lives in the picture already), and the picture alone says who this is about and what happened. | Judgement. A video that starts playing in a feed can start muted. About half of our counted views never became engaged views. |
+| O5 | **After the title, the first chapter starts with a scene:** a place, a day, a person doing something. Not background, not a year, not "so". | Judgement. Each video lost a few more viewers in the 25 seconds after the title (1 to 4 counted views each), too few to tell why. |
+| O6 | **The script names these moments.** Under the trailer, `SCRIPT.md` has three rows: "0 to 10 s", "10 to 30 s" and "first line after the title", each with the line spoken and the picture shown. The `first-minute-critic` reads those rows and checks them against the finished file. | A rule nobody checks is not kept. |
+| O7 | **After posting, record two numbers for every long video:** the share still watching at about 30 seconds and at the end of the trailer. `tools/kpi_engine.py opening <video id> --length <seconds> --trailer-end <seconds>` reads them and stores them. | So these rules can be corrected. |
+
+### When these rules are corrected
+
+A rule marked weak or judgement is looked at again when a long video has 100 or more engaged views in its curve. If the numbers then disagree with a rule, the rule changes, with the date and the numbers written here. If the numbers ever point at the trailer's length, that goes to the owner: the length is his decision.
