@@ -9,6 +9,7 @@ it only by email, and you decide only by replying to email.
 | `run_job.sh --short-first` | For a heavy job on a machine that also makes a daily Short: it waits until the Short is queued (or its cut-off hour has passed) before its time limit starts, and gives way if a Short starts later. See `tools/short_first.py` |
 | `approval.py` | Emails you when a trailer or a finished video is ready, and reads your reply (APPROVE / CHANGES / REJECT) |
 | `run_agent.sh` | Starts one unattended Claude Code run with `AGENT_BRIEF.md` If Claude's usage limit stops a run, it waits 30 minutes and tries again, up to 3 times (`RETRY_WAIT_MIN`) |
+| A daily commit, if you want one | Not in this repo: a small job of your own that, once a day, commits only a fixed list of generic files (learnings, rules, docs, tests, changelog, README), after the tests pass and a scan for private words finds nothing, and makes no commit when nothing changed. On a machine without GitHub access it commits locally, and a second machine with your own sign-in fetches, scans again and pushes fast-forward only |
 | `AGENT_BRIEF.md` | What the unattended run does, and the points where it must email you and stop |
 | `health_check.sh` | Daily: disk space, Claude sign-in still working, alerts that could not be sent |
 | `crontab.example`, `install_cron.sh` | The schedule, and the command that installs it |
