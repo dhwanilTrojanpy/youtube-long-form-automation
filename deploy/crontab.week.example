@@ -6,9 +6,13 @@ R=__ROOT__
 0 7 * * 2     $R/deploy/run_job.sh long-research --timeout 8 -- $R/deploy/run_agent.sh "Job: long-research. Your instructions are deploy/WEEK_PLAN.local.md."
 # Later that day: the image post about the coming video, only if the script passed its fact check
 30 15 * * 2   $R/deploy/run_job.sh long-post --timeout 2 -- $R/deploy/run_agent.sh "Job: long-post. Your instructions are deploy/WEEK_PLAN.local.md."
-# Update days: same story, no video yet. New facts, claims re-checked, script improved, pictures cleared
-0 7 * * 3,4   $R/deploy/run_job.sh long-update --timeout 8 -- $R/deploy/run_agent.sh "Job: long-update. Your instructions are deploy/WEEK_PLAN.local.md."
-# Build day, just after midnight: last update of the facts, then voice, build, render and every review
-15 0 * * 5    $R/deploy/run_job.sh long-build --timeout 17 --short-first -- $R/deploy/run_agent.sh "Job: long-build. Your instructions are deploy/WEEK_PLAN.local.md."
-# Build day, evening: published only with the owner's approval
+# Update day: same story, no video yet. New facts, claims re-checked, script improved, pictures, clips and music cleared
+0 7 * * 3     $R/deploy/run_job.sh long-update --timeout 10 -- $R/deploy/run_agent.sh "Job: long-update. Your instructions are deploy/WEEK_PLAN.local.md."
+# Build day: the last update of the facts
+0 7 * * 4     $R/deploy/run_job.sh long-update --timeout 4 -- $R/deploy/run_agent.sh "Job: long-update. Your instructions are deploy/WEEK_PLAN.local.md."
+# Build day: voice, build, render and every review. It starts only when the gate says yes (today's update, fact check, the owner's recording if he narrates, not built yet)
+0 9,12,15,18,21 * * 4 $R/.venv/bin/python $R/tools/week_plan.py may build this-week > /dev/null 2>&1 && $R/deploy/run_job.sh long-build --timeout 14 -- $R/deploy/run_agent.sh "Job: long-build. Your instructions are deploy/WEEK_PLAN.local.md."
+# Check day, early: a last look at the news; a small re-edit only if a fact changed
+0 5 * * 5     $R/deploy/run_job.sh long-check --timeout 12 -- $R/deploy/run_agent.sh "Job: long-check. Your instructions are deploy/WEEK_PLAN.local.md."
+# Check day, evening: published only with the owner's approval
 0 18 * * 5    $R/deploy/run_job.sh long-publish --timeout 2 -- $R/deploy/run_agent.sh "Job: long-publish. Your instructions are deploy/WEEK_PLAN.local.md."

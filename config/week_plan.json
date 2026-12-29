@@ -1,6 +1,7 @@
 {
- "_about": "The week of one long video (tools/week_plan.py, docs/WEEK_PLAN.md). Days: Monday is 0. Change the days here, and the hours in your crontab.",
- "days": {"research": 1, "update": [2, 3], "build": 4},
+ "_about": "The week of one long video (docs/WEEK_PLAN.md). Days: 0 = Monday. A private config/week_plan.local.json overrides these key by key.",
+ "days": {"research": 1, "update": [2], "build": [3], "check": [4]},
  "publish": {"day": 4, "hour": 18},
- "post": {"from_day": 1, "to_day": 3}
+ "post": {"from_day": 1, "to_day": 3},
+ "voice": {"own_recording": false, "_rule": "true: the narrator is the owner. The build waits for a recording in projects/<slug>/recording/ and never falls back to a made-up voice"}
 }

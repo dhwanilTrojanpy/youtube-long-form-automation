@@ -49,3 +49,4 @@ config/post_theme.local.json
 # your own timetable and run instructions on a server
 deploy/*.local
 deploy/*.local.md
+config/week_plan.local.json
