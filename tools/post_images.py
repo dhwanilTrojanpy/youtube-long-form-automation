@@ -9,7 +9,7 @@ The /community-post skill writes projects/<slug>/post/<kind>_cards.json:
    "when": "FRIDAY 6 PM ET",                      a teaser's last image must carry these words
    "variation": "what differs from the last post: crop, print position, which image is on paper",
    "cards": [
-     {"type": "photo", "photo": "post/src/desk.jpg", "focus": [0.5, 0.4], "tag": "DECEMBER 2000",
+     {"type": "photo", "photo": "post/src/desk.jpg", "focus": [0.5, 0.4], "zoom": 1.0, "tag": "DECEMBER 2000",
       "headline": ["A STUDIO WRITES", "TO A GIRL", "*AGED FIFTEEN*"], "line": "One sentence under the headline.",
       "credit": "Photo: Jane Doe, CC BY 2.0, via Wikimedia Commons",
       "print": {"photo": "post/src/letter.jpg", "side": "right", "tilt": -5}},          optional second photo, never over a face
@@ -121,7 +121,7 @@ def card_html(card, n, total, project, t, fonts):
         if pr:
             side = "right:64px" if pr.get("side", "right") == "right" else "left:64px"
             pr_html = f'<div class="print" style="{side};top:{pr.get("top", 96)}px;transform:rotate({pr.get("tilt", -5)}deg)"><i class="tape"></i><img src="{uri(pr["photo"])}"></div>'
-        body = f"""<img class="bg" src="{uri(card['photo'])}" style="object-position:{fx * 100:.0f}% {fy * 100:.0f}%"><div class="fade"></div>{pr_html}
+        body = f"""<img class="bg" src="{uri(card['photo'])}" style="object-position:{fx * 100:.0f}% {fy * 100:.0f}%;transform:scale({card.get('zoom', 1)});transform-origin:{fx * 100:.0f}% {fy * 100:.0f}%"><div class="fade"></div>{pr_html}
 <div class="block">{tag}<h1 style="font-size:{card.get('size', s['photo_headline'])}px">{head}</h1>{line}{credit}</div>"""
         cls = "s photo"
     else:
@@ -139,7 +139,8 @@ def card_html(card, n, total, project, t, fonts):
 *{{margin:0;padding:0;box-sizing:border-box}} html,body{{width:1080px;height:1080px;overflow:hidden;background:{c['ink']}}}
 .s{{position:relative;width:1080px;height:1080px;overflow:hidden;color:{c['white']}}}
 .bg{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}
-.fade{{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.96) 0%,rgba(10,10,10,.9) 26%,rgba(10,10,10,.55) {lay['fade_to'] * 72:.0f}%,rgba(10,10,10,0) {lay['fade_to'] * 100:.0f}%)}}
+.fade{{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.97) 0%,rgba(10,10,10,.93) 30%,rgba(10,10,10,.74) {lay['fade_to'] * 80:.0f}%,rgba(10,10,10,.34) {lay['fade_to'] * 112:.0f}%,rgba(10,10,10,0) {min(96, lay['fade_to'] * 145):.0f}%)}}
+.photo h1{{text-shadow:0 2px 22px rgba(0,0,0,.6)}} .photo .m{{text-shadow:none}}
 .block{{position:absolute;left:{lay['left']}px;right:{lay['right']}px;bottom:{lay['bottom']}px}}
 h1{{font-family:'{t['fonts']['headline']['family']}',sans-serif;font-weight:400;text-transform:uppercase;line-height:{s['headline_line_height']};letter-spacing:.005em}}
 .line{{font-family:'{t['fonts']['line']['family']}',serif;font-style:italic;font-size:{s['line']}px;line-height:1.28;margin-top:22px;max-width:940px}}
@@ -151,7 +152,7 @@ h1{{font-family:'{t['fonts']['headline']['family']}',sans-serif;font-weight:400;
 .tape{{position:absolute;left:50%;top:-22px;width:130px;height:44px;margin-left:-65px;background:{c['mark']};opacity:.92;transform:rotate(-3deg)}}
 .paper{{color:{c['ink']};background:radial-gradient(circle at 38% 30%,#f4f2ed 0%,{c['paper']} 55%,#cfccc4 100%)}}
 .pblock{{position:absolute;left:{lay['left']}px;right:{lay['right']}px;top:50%;transform:translateY(-50%)}} .pblock.has-strip{{top:40%}}
-.paper .tag{{background:{c['ink']};color:{c['white']}}} .paper .credit{{position:absolute;left:{lay['left']}px;bottom:26px;z-index:3;color:{c['white']}}}
+.paper .tag{{background:{c['ink']};color:{c['white']}}} .paper .credit{{position:absolute;left:{lay['left']}px;bottom:24px;z-index:3;color:{c['white']};background:rgba(17,17,17,.82);padding:7px 12px 4px;opacity:1;margin:0}}
 .swipe{{position:absolute;right:{lay['right']}px;top:56px;font-family:'{t['fonts']['tag']['family']}',monospace;font-size:{s['tag']}px;background:{c['ink']};color:{c['white']};padding:9px 16px 5px}}
 .strip{{position:absolute;left:0;right:0;bottom:0;height:300px;clip-path:polygon(0 9%,4% 3%,9% 8%,15% 2%,21% 7%,27% 1%,34% 6%,40% 2%,47% 8%,53% 3%,60% 7%,66% 1%,73% 6%,79% 2%,86% 8%,92% 3%,97% 7%,100% 2%,100% 100%,0 100%)}}
 .strip img{{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08)}}
