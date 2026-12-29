@@ -1,12 +1,15 @@
 #!/bin/bash
 # Run one scheduled job. If it fails, times out or is still running from last time, email the owner.
 #
-#   deploy/run_job.sh <job-name> [--timeout <hours>] -- <command ...>
+#   deploy/run_job.sh <job-name> [--timeout <hours>] [--short-first] -- <command ...>
 #
 # - One copy of a job at a time: a second start while the first is alive is skipped silently
 #   (add --alert-overlap to get an email about it).
 # - Everything the job prints goes to logs/cron/<job-name>_<date>.log
 # - On any non-zero exit the last 80 log lines are emailed with tools/notify.py (settings in .env).
+# - --short-first (for a heavy job on a machine that also makes the daily Short): the job waits until the Short is
+#   queued or its cut-off hour has passed, and gives way if a Short starts later (tools/short_first.py). The wait
+#   happens before the time limit starts and is not a failure.
 # - If a calendar is set up (tools/calendar_sync.py), the run shows there as RUNNING, then PASSED or FAILED.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -15,11 +18,12 @@ export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 PY="$ROOT/.venv/bin/python"; [ -x "$PY" ] || PY=python3
 
 NAME="${1:?job name missing}"; shift
-HOURS=12; ALERT_OVERLAP=0
+HOURS=12; ALERT_OVERLAP=0; SHORT_FIRST=0
 while [ $# -gt 0 ] && [ "$1" != "--" ]; do
   case "$1" in
     --timeout) HOURS="$2"; shift 2 ;;
     --alert-overlap) ALERT_OVERLAP=1; shift ;;
+    --short-first) SHORT_FIRST=1; shift ;;
     *) echo "unknown option $1" >&2; exit 64 ;;
   esac
 done
@@ -36,6 +40,12 @@ if ! flock -n 9; then
   echo "$(date -Is) [$NAME] skipped: previous run still going" >> "$LOG"
   [ "$ALERT_OVERLAP" = 1 ] && mail "[ALERT] $NAME is still running from last time" "Job $NAME on $HOST was due again but its previous run has not finished. Log: $ROOT/$LOG"
   exit 0
+fi
+
+if [ "$SHORT_FIRST" = 1 ] && [ -f tools/short_first.py ]; then
+  "$PY" tools/short_first.py wait >> "$LOG" 2>&1 || true
+  LOG="logs/cron/${NAME}_$(date +%Y-%m-%d).log"      # the wait may have crossed midnight
+  set -- "$PY" tools/short_first.py run -- "$@"
 fi
 
 echo "$(date -Is) [$NAME] start: $*" >> "$LOG"

@@ -6,6 +6,7 @@ it only by email, and you decide only by replying to email.
 | File | What it does |
 |---|---|
 | `run_job.sh` | Wraps every scheduled job: one copy at a time, a log per day, a time limit, and an email with the last 80 log lines if the job fails |
+| `run_job.sh --short-first` | For a heavy job on a machine that also makes a daily Short: it waits until the Short is queued (or its cut-off hour has passed) before its time limit starts, and gives way if a Short starts later. See `tools/short_first.py` |
 | `approval.py` | Emails you when a trailer or a finished video is ready, and reads your reply (APPROVE / CHANGES / REJECT) |
 | `run_agent.sh` | Starts one unattended Claude Code run with `AGENT_BRIEF.md` |
 | `AGENT_BRIEF.md` | What the unattended run does, and the points where it must email you and stop |
