@@ -15,6 +15,9 @@ Commands:
   collect <niche> [--per 25]   pull fresh competitor videos (long + Shorts) for a niche into the database
   own <channel_url>            snapshot our own channel's public numbers
   analytics                    pull private YouTube Analytics for our videos (needs the owner's sign-in)
+  opening <video id> --length S [--trailer-end S] [--channel key]
+                               share still watching at about 30 s and at the end of the trailer, from the watch
+                               curve of one of our long videos (read-only; stored in actuals)
   model [niche]                fit what drives views/day now, and what changed vs the older videos (taste drift)
   times [niche]                best upload hours/weekdays (UTC + Eastern) from real performance + swarm
   predict plan.json            score title/thumbnail/hook/length options before production (model + swarm)
@@ -177,6 +180,70 @@ def analytics(days=90, channel=None):
 
 
 # ---------------------------------------------------------------- features + model
+def share_at(curve, length, sec):
+    """Share still watching at `sec`, from a watch curve [[elapsed ratio, watch ratio], ...] of a video `length` seconds
+    long. Returns (share, the second that point stands for, seconds per point). The point used is the first one at or
+    after `sec` (a point that falls short of it by under a twentieth of a step still counts); a curve has 100 points,
+    so nothing finer than one step can be read from it."""
+    step = length / len(curve)
+    i = min(len(curve) - 1, max(0, math.ceil(sec / step - 0.05) - 1))
+    return curve[i][1], round(curve[i][0] * length), step
+
+
+def steepest_drop(curve, length, until=None):
+    """(drop, from second, to second) of the largest fall between two neighbouring points, up to `until` seconds."""
+    best = (0.0, 0, 0)
+    for a, b in zip(curve, curve[1:]):
+        if until and b[0] * length > until + 1e-9:
+            break
+        if a[1] - b[1] > best[0]:
+            best = (a[1] - b[1], round(a[0] * length), round(b[0] * length))
+    return best
+
+
+def opening(video, length, trailer_end=None, channel=None):
+    """Opening numbers for one of our own long videos, through the YouTube Analytics API (read-only): the share still
+    watching at about 30 s and at the end of the trailer. Stored in `actuals`, so the opening rules in
+    docs/rules/02_STORYTELLING.md can be corrected later."""
+    if not video or not length:
+        sys.exit("usage: kpi_engine.py opening <video id> --length <seconds> [--trailer-end <seconds>] [--channel <key>]")
+    tok = ROOT / "secrets" / (channel or "") / "token.json"
+    if not tok.exists():
+        print("[kpi] YouTube Analytics not connected yet (see MANUAL_STEPS.md)."); return
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    ya = build("youtubeAnalytics", "v2", credentials=Credentials.from_authorized_user_file(str(tok)), cache_discovery=False)
+    end = dt.date.today(); start = end - dt.timedelta(days=365)
+    q = dict(ids="channel==MINE", startDate=str(start), endDate=str(end), filters=f"video=={video}")
+    # one metric only: asked for together with other curve metrics, the API can answer with no rows at all
+    curve = ya.reports().query(**q, dimensions="elapsedVideoTimeRatio", metrics="audienceWatchRatio").execute().get("rows", [])
+    if not curve:
+        print("[kpi] YouTube has no watch curve for this video yet (too new or too few views). Nothing stored."); return
+    try:
+        row = ya.reports().query(**q, metrics="views,engagedViews").execute().get("rows", [[0, 0]])[0]
+        views, counted = int(row[0]), int(row[1])
+    except Exception:
+        views = counted = 0
+    vals = {"curve_step_seconds": round(length / len(curve), 1), "curve_views": counted, "views_all": views}
+    s30, at30, step = share_at(curve, length, 30)
+    vals["watching_at_30s"] = s30
+    print(f"[kpi] one point of the curve covers {step:.1f} s; the curve rests on {counted or 'an unknown number of'} engaged views"
+          f" ({views} views in all)" + ("" if counted >= 100 else ": WEAK evidence, under 100"))
+    print(f"[kpi] still watching at about 30 s (point at {at30} s): {s30:.0%}")
+    if trailer_end:
+        st, att, _ = share_at(curve, length, trailer_end)
+        vals["watching_at_trailer_end"] = st
+        print(f"[kpi] still watching at the end of the trailer (point at {att} s): {st:.0%}")
+    d, a, b = steepest_drop(curve, length, until=(trailer_end or 120) + 30)
+    vals["opening_steepest_drop"] = d; vals["opening_steepest_drop_from_s"] = a
+    print(f"[kpi] steepest drop in the opening: {d:.0%} of viewers between second {a} and second {b}")
+    c = db(); now = dt.datetime.now(dt.timezone.utc).isoformat()
+    for k, v in vals.items():
+        c.execute("insert into actuals values (?,?,?,?)", (video, k, v, now))
+    c.commit(); print("[kpi] opening numbers stored")
+    return vals
+
+
 def features(title, duration, hour, weekday, ntags, nhash, subs):
     t = title.lower()
     return [1.0, math.log1p(len(title)), float(any(ch.isdigit() for ch in title)), float("?" in title),
@@ -344,8 +411,11 @@ def report():
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("arg", nargs="?"); ap.add_argument("--per", type=int, default=25)
+    ap.add_argument("--length", type=float, help="opening: the video's length in seconds")
+    ap.add_argument("--trailer-end", type=float, help="opening: the second the trailer ends (the second chapter's time)")
+    ap.add_argument("--channel", help="opening: the channel key (the folder under secrets/)")
     a = ap.parse_args()
-    {"collect": lambda: collect(a.arg, a.per), "own": lambda: own(a.arg), "analytics": lambda: analytics(channel=a.arg), "model": lambda: model(a.arg),
+    {"collect": lambda: collect(a.arg, a.per), "own": lambda: own(a.arg), "analytics": lambda: analytics(channel=a.arg), "opening": lambda: opening(a.arg, a.length, a.trailer_end, a.channel), "model": lambda: model(a.arg),
      "times": lambda: times(a.arg), "predict": lambda: predict(a.arg), "calibrate": calibrate, "decide": lambda: decide(a.arg),
      "report": report}[a.cmd]()
 
