@@ -8,6 +8,9 @@ The /community-post skill writes projects/<slug>/post/<kind>_cards.json:
   {"caption": "one short line, or empty",
    "when": "FRIDAY 6 PM ET",                      a teaser's last image must carry these words
    "variation": "what differs from the last post: crop, print position, which image is on paper",
+   "first_headline": {"ideas": ["A STUDIO WRITES|*TO A CHILD*", "... at least five in all ..."],   lines split with |
+                      "pick": "SHE SAID NO|*TO A FILM STUDIO*",        must be image 1's headline, and one of the ideas
+                      "stranger": "what a fresh reviewer said: why someone who knows nothing would stop and swipe"},
    "cards": [
      {"type": "photo", "photo": "post/src/desk.jpg", "focus": [0.5, 0.4], "zoom": 1.0, "tag": "DECEMBER 2000",
       "headline": ["A STUDIO WRITES", "TO A GIRL", "*AGED FIFTEEN*"], "line": "One sentence under the headline.",
@@ -24,7 +27,8 @@ build  draws each card as a web page (the look comes from config/post_theme.json
        and photographs it with the headless Chrome that Remotion or Playwright already installed. It writes, into
        projects/<slug>/post/<kind>_images/ (or --out): 01.jpg ... (square), caption.txt, SOURCES.md, contact_sheet.jpg and
        phone_360.jpg / phone_240.jpg (the images at the size a phone shows them: LOOK at these before finishing).
-check  pass or fail: 3 to 5 images; few words; one highlighter phrase; every fact has a source; every photo is a file inside
+check  pass or fail: 3 to 5 images; few words; one highlighter phrase; image 1's headline was picked from at least five written
+       ideas and passed a stranger's "would I stop and swipe?" review; every fact has a source; every photo is a file inside
        the project with an author, a free licence and its address; the caption is one short line; a teaser's last image
        says when the video arrives; the finished files exist, are square, large enough and under YouTube's size limit.
 Nothing here posts. If the images cannot be made the command fails: it never falls back to a text post.
@@ -232,6 +236,12 @@ def check(project, kind, out=None):
             add(bool(c.get("credit")), f"image {n}: the photo credit is printed on the image")
         add(any(str(x.get("card")) == str(n) and x.get("source") for x in spec.get("facts", [])) or not (c.get("line") or c.get("headline")) or bool(c.get("no_fact")),
             f"image {n}: what it says has a source under \"facts\" (or \"no_fact\": true for a question or a date only)")
+    fh = spec.get("first_headline") or {}; flat = lambda x: re.sub(r"\s+", " ", re.sub(r"[*|]", " ", " ".join(x) if isinstance(x, list) else str(x))).strip().upper()
+    ideas = {flat(i) for i in fh.get("ideas", []) if flat(i)}; first = flat(cards[0].get("headline", [])) if cards else ""
+    need = lim.get("first_headline_ideas", 5)
+    add(len(ideas) >= need, f"image 1: at least {need} different headline ideas were written (\"first_headline\": \"ideas\")", f"{len(ideas)}")
+    add(bool(first) and flat(fh.get("pick", "")) == first and first in ideas, "image 1: its headline is the picked idea", fh.get("pick") or "no pick")
+    add(len((fh.get("stranger") or "").split()) >= 8, "image 1: a fresh reviewer said why a stranger would stop and swipe (\"stranger\")")
     cap = (spec.get("caption") or "").strip()
     add("\n" not in cap and len(cap.split()) <= lim["caption_words"], f"the caption is one line of {lim['caption_words']} words or fewer, or empty", f"{len(cap.split())} words")
     if cards:

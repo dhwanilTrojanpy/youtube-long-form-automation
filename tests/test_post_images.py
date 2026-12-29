@@ -12,6 +12,8 @@ def project(cards=None, **over):
     tmp = Path(tempfile.mkdtemp()) / "demo"; (tmp / "post/src").mkdir(parents=True)
     Image.new("RGB", (1600, 1200), (90, 110, 130)).save(tmp / "post/src/a.jpg")
     spec = {"caption": "Friday.", "when": "FRIDAY 6 PM ET", "variation": "print on the right",
+            "first_headline": {"ideas": ["A LETTER ARRIVES|FOR A FAN|*AGED FIFTEEN*", "A STUDIO WRITES|*TO A CHILD*", "THE LETTER|*SHE DID NOT EXPECT*", "FIFTEEN,|*AND A STUDIO WRITES*", "ONE LETTER|*FROM A FILM STUDIO*"],
+                               "pick": "A LETTER ARRIVES|FOR A FAN|*AGED FIFTEEN*", "stranger": "A child and a film studio in one line: I want to know what the letter asked for."},
             "cards": cards or [
                 {"type": "photo", "photo": "post/src/a.jpg", "tag": "DECEMBER 2000", "headline": ["A LETTER ARRIVES", "FOR A FAN", "*AGED FIFTEEN*"], "line": "It comes from a film studio.", "credit": "Photo: A. Person, CC BY 2.0"},
                 {"type": "paper", "headline": ["IT WANTS", "*HER ADDRESS*"], "line": "Not her home.", "strip": "post/src/a.jpg"},
@@ -38,6 +40,18 @@ def fails(tmp):
 def test_a_complete_set_passes():
     tmp = project(); fake_build(tmp)
     assert fails(tmp) == []
+
+
+def test_the_first_headline_needs_five_ideas_a_pick_and_a_strangers_review():
+    def run(**fh):
+        tmp = project(); spec = json.loads((tmp / "post/teaser_cards.json").read_text()); spec["first_headline"].update(fh)
+        (tmp / "post/teaser_cards.json").write_text(json.dumps(spec)); fake_build(tmp); return fails(tmp)
+    assert any("headline ideas" in f for f in run(ideas=["A LETTER ARRIVES|FOR A FAN|*AGED FIFTEEN*", "ONE LETTER"]))
+    assert any("picked idea" in f for f in run(pick="ONE LETTER|*FROM A FILM STUDIO*"))
+    assert any("stranger" in f for f in run(stranger="good"))
+    tmp = project(); spec = json.loads((tmp / "post/teaser_cards.json").read_text()); del spec["first_headline"]
+    (tmp / "post/teaser_cards.json").write_text(json.dumps(spec)); fake_build(tmp)
+    assert len([f for f in fails(tmp) if f.startswith("image 1:")]) == 3
 
 
 def test_three_to_five_images():

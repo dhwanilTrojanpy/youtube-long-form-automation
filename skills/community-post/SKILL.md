@@ -38,6 +38,12 @@ At most one teaser and one launch post per video, and three posts in any seven d
 
 **The photo is the hero.** Real, sharp and about the story. Look at several candidates and choose; do not take the first result. Order of preference: a real photo of the place, object or moment; a real document or page from the project's sources, cropped to the lines in use; an object or place that stands for the story honestly; drawn channel graphics. Never a film still, a logo used as decoration, a child's photo, or an AI-made picture shown as real.
 
+**Image 1 carries the post: its headline must make a stranger stop.** Most people see only the first picture. Before building:
+- Write **at least five different headline ideas** for image 1 (8 words or fewer each) in `"first_headline": {"ideas": [...]}`. Aim for a clear human surprise that needs no background: a person, what they did, and the twist ("She said no to a film studio"), not a label ("A letter from 2000").
+- Every idea must be true to the fact-checked script: nothing stronger than the record, no verdict on a person, and no answer that the last image is saving.
+- The line under it says **who and where** in one sentence, so the headline can stay short.
+- A **fresh subagent that knows nothing about the story** sees the ideas on the built image at phone size and answers one question: "would I stop and swipe, and why?". Put the winner in `"pick"` and the reviewer's reason in `"stranger"`. The check fails without five ideas, a pick that is image 1's headline, and that reason.
+
 **Few words.** A headline of 8 words or fewer in capitals, the key phrase on the highlighter (one per image), one sentence under it at most. Words sit on the picture's dark fade, never on a flat patch and never over a face. Everything must read on a phone.
 
 **Same look, different layout.** Colours, fonts and the mark come from `config/post_theme.json` (your channel's name from `config/post_theme.local.json`) and do not change. Each post changes the crop, where the second photo sits and which image is on paper. Read the last post's `post/teaser_cards.json` "variation" line and do something else.

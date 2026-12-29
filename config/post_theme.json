@@ -13,5 +13,5 @@
  "layout": {"left": 56, "right": 56, "bottom": 82, "fade_to": 0.6},
  "grain": 0.16,
  "output": {"side": 1440, "quality": 93},
- "limits": {"images": [3, 5], "headline_words": 8, "caption_words": 20, "image_mb": 16}
+ "limits": {"images": [3, 5], "headline_words": 8, "first_headline_ideas": 5, "caption_words": 20, "image_mb": 16}
 }
