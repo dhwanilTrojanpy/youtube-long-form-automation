@@ -151,14 +151,17 @@ Posts can be text, images, polls and quizzes. They may appear on subscribers' ho
 
 | # | Rule |
 |---|---|
-| 10.10.1 | At most 3 posts in any 7 days. Per long video: one teaser 24 to 48 hours before it goes public (a half-told true statement, the day it arrives, 1 to 3 stills from the video, no link, not the thumbnail) and one post on the day (one line and the video). One optional poll between videos, never in a week that has a teaser. Procedure: `skills/community-post/SKILL.md`; checks: `tools/community_post.py check`. |
+| 10.10.1 | At most 3 posts in any 7 days. Per long video: one teaser 24 to 48 hours before it goes public and one post on the day (one line and the video). One optional poll between videos, never in a week that has a teaser. **The teaser is an image post, never a text post:** 3 to 5 square pictures that read as a swipe story (10.10.9), with at most one short line of caption, no link, and never the video's thumbnail. |
 | 10.10.2 | A poll offers 2 to 4 neutral options about a topic or a format ("Which story next: A, B or C?" with options that already passed the topic tests). Never a poll on a person's guilt, character or fate. |
 | 10.10.3 | A poll result is one input to the topic table, never the decision. |
 | 10.10.4 | A post about a story states only fact-checked facts and follows the fairness rule. |
 | 10.10.5 | No behind-the-scenes posts that show a desk, a screen, a room, a voice memo, a location or a time of day. |
-| 10.10.6 | No reposting of other people's material. Our own stills and thumbnails only. |
-| 10.10.8 | A teaser never gives the answer, never uses the title's own gap, and is 60 words or fewer with at most 2 hashtags. One plain line may say why to subscribe. No begging and no promised numbers. |
+| 10.10.6 | No reposting of other people's posts or videos. A picture in a post is our own still, graphic or thumbnail, or a real photo, document, object or place that is free to use (public domain, CC0 or CC BY), kept inside the project with its author, licence and address, and credited on the image. No film stills, no logos as decoration, no AI-made picture shown as a real photo. |
+| 10.10.8 | A teaser never gives the answer and never uses the title's own gap. Its caption is one line of 20 words or fewer, or empty, with at most 2 hashtags. Its last image says when the video arrives or asks one question that is easy to answer. No begging and no promised numbers. |
 | 10.10.7 | Every post is drafted by the assistant and posted by the owner (level C) until he widens the standing approval in writing. |
+| 10.10.9 | **How an image post is built** (`tools/post_images.py`, look in `config/post_theme.json`). Image 1 stops the scroll: one striking real photo and a hook of about 3 to 8 words. Each middle image adds one surprising true detail. The last gives the day and time, or the question. One idea per image; a headline of 8 words or fewer; one highlighter phrase at most; words large enough to read at phone size, on the picture and never over a face. Every fact on an image has a source in the fact check; a tragedy gets a sober tone; no uninvolved person appears beside a sensitive claim. |
+| 10.10.10 | The look stays the same from post to post (colours, fonts, mark) so it is recognised; the crop, the position of the second photo and which image is on paper change each time so posts do not look copied. |
+| 10.10.11 | Before a post is handed over, every finished image is looked at at phone size (360 and 240 pixels wide) and a reviewer who has not seen the story answers: would a stranger stop, understand it in 2 seconds, and swipe? Weak images are redone, at most 3 rounds. If the images cannot be made, the job fails and says so. It never falls back to a text post. |
 
 ## 10.11 Learning from comments
 

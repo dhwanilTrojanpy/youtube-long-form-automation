@@ -80,7 +80,7 @@ STEPS = [
     ("upload", "12 Upload", "agent", "Upload at the visibility the owner chose. Never without the owner's word for this video.",
      "/upload-video {project}", "docs/rules/11_PUBLISHING_AND_SCHEDULE.md", "Owner said post; not a duplicate; not paused.", ["POSTED.md"]),
     ("post", "12 Upload", "agent", "Community posts for this video: a teaser one or two days before, the post on the day, an optional poll. Drafted here, posted by the owner.",
-     "/community-post {project}", "docs/rules/10_COMMENTS_AND_COMMUNITY.md 10.10", "FACT_CHECK passed; at most 3 posts in 7 days; own stills only.", ["post/POST_teaser.md"]),
+     "/community-post {project}", "docs/rules/10_COMMENTS_AND_COMMUNITY.md 10.10", "FACT_CHECK passed; at most 3 posts in 7 days; the teaser is 3 to 5 finished images, never text alone.", ["post/POST_teaser.md"]),
     ("post-check", "12 Upload", "tool", "Check one drafted post against rule 10.10 and write the sheet the owner posts from. Pass: --kind teaser|launch|poll.",
      "{py} tools/community_post.py check {project} {args}", "docs/rules/10_COMMENTS_AND_COMMUNITY.md 10.10", "No FAIL.", ["post/"]),
     ("kpis", "13 Feedback", "tool", "Read the channel's public numbers.",

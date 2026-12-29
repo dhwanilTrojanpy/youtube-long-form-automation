@@ -8,6 +8,9 @@
     "render": "remotion render"
   },
   "dependencies": {
+    "@fontsource/anton": "^6.0.1",
+    "@fontsource/noto-serif": "^6.0.1",
+    "@fontsource/special-elite": "^6.0.0",
     "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "4.0.550",
     "@remotion/google-fonts": "4.0.550",

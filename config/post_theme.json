@@ -1,0 +1,17 @@
+{
+ "_about": "The look of image posts (tools/post_images.py). Swap this file to change the look; the code holds no colours or fonts. Your channel's own name goes in config/post_theme.local.json, which git ignores and which overrides any key here.",
+ "wordmark": ["YOUR", "CHANNEL"],
+ "subscribe": "Subscribe",
+ "swipe": "Swipe",
+ "colors": {"ink": "#111111", "paper": "#e6e4df", "mark": "#ffd400", "white": "#ffffff"},
+ "fonts": {
+  "headline": {"family": "Anton", "package": "anton", "file": "anton-latin-400-normal.woff2", "style": "normal"},
+  "line": {"family": "Noto Serif", "package": "noto-serif", "file": "noto-serif-latin-400-italic.woff2", "style": "italic"},
+  "tag": {"family": "Special Elite", "package": "special-elite", "file": "special-elite-latin-400-normal.woff2", "style": "normal"}
+ },
+ "sizes": {"photo_headline": 124, "paper_headline": [158, 212], "line": 42, "tag": 27, "credit": 19, "headline_line_height": 1.13},
+ "layout": {"left": 56, "right": 56, "bottom": 82, "fade_to": 0.6},
+ "grain": 0.16,
+ "output": {"side": 1440, "quality": 93},
+ "limits": {"images": [3, 5], "headline_words": 8, "caption_words": 20, "image_mb": 16}
+}

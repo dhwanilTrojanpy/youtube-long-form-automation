@@ -43,6 +43,8 @@ logs/
 # your own channel file (its address stays on your machine); the example is kept
 config/channels/*
 !config/channels/your-channel.json
+# your channel's own name and wordmark for image posts (overrides config/post_theme.json)
+config/post_theme.local.json
 
 # your own timetable and run instructions on a server
 deploy/*.local
