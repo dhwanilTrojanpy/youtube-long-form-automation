@@ -44,6 +44,17 @@ def test_a_skipped_day_and_the_cut_off_end_the_wait():
     assert F.busy(at(11)) == (False, "today is marked as a day without a Short")
 
 
+def test_the_night_before_the_shorts_start_hour_is_free():
+    tmp = repo()
+    assert F.busy(at(0, 15)) == (False, "today's Short has not started yet") and not F.busy(at(5, 59))[0]
+    assert F.busy(at(6))[0]                                 # from its start hour the unsettled Short holds heavy work back
+    p = hold(tmp)
+    try:
+        assert F.busy(at(0, 15)) == (True, "a Short is being made")      # a late Short still running after midnight comes first
+    finally:
+        p.kill(); p.wait()
+
+
 def test_a_short_being_made_keeps_it_waiting_even_when_queued_or_late():
     tmp = repo(); (tmp / "queue/SKIP_2026-12-29").touch()
     p = hold(tmp)
@@ -81,7 +92,7 @@ def test_wait_returns_when_the_short_is_queued():
     old, F._sleep = F._sleep, nap; os.environ["SHORT_FIRST_CUTOFF"] = "23:59"
     try:
         if not F.busy()[0]:
-            return                                          # run in the last minute of the day: nothing to wait for
+            return                                          # run before the start hour or in the day's last minute: nothing to wait for
         F.wait(poll=0)
     finally:
         F._sleep = old

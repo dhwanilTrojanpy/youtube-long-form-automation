@@ -24,6 +24,12 @@ as written; this brief only replaces the places where they say "ask the owner".
    projects/<slug>` shows it stopped.
 6. Only if nothing is unfinished or waiting, and today is a MAKE day in `docs/CYCLE.md`, start the next video.
 
+## When the job names a stage of the week
+If you were started as `long-research`, `long-post`, `long-update` or `long-build` (`docs/WEEK_PLAN.md`): run
+`.venv/bin/python tools/week_plan.py today` first and do only that stage's work on that week's project. This replaces
+steps 5 and 6 above. Ask `tools/week_plan.py may post|update|build projects/<slug>` before a post, an update or a build,
+and stop if it says no. A project that the queue holds for another week is not touched.
+
 ## Where the owner decides (send the email, then stop; do not wait in a loop)
 - **Trailer pick** (autopilot phase 6): `deploy/approval.py request projects/<slug> --kind trailer --file <trailer.mp4>`
 - **Finished long video**, after the review swarm says PASS and Gate B passes:

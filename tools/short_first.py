@@ -12,9 +12,10 @@ The machine is busy with the Short when:
 - a Short is being made right now: the Shorts repo's logs/locks/short-make.lock is held. This is read from the
   kernel's lock table and never by taking the lock, so it cannot get in the Short's way. A lock file left behind by a job
   that crashed is held by nobody, so it blocks nothing; or
-- today's Short is not settled yet and it is before the cut-off hour: settled means queue/<today>/upload.json exists
-  (queued or posted) or queue/SKIP_<today> exists (a day without a Short).
-After the cut-off the wait ends by itself, unless a Short is still being made at that minute.
+- today's Short is not settled yet, between the hour its job starts and the cut-off hour: settled means
+  queue/<today>/upload.json exists (queued or posted) or queue/SKIP_<today> exists (a day without a Short).
+Before the start hour the machine is free (a job that begins after midnight can use the night), and after the cut-off
+the wait ends by itself, unless a Short is still being made at that minute.
 
 While it runs: the command gets low processor and disk priority (nice 10, best-effort class 7), so a Short that starts
 later is served first, and it is the one the system would stop first if memory ran out. If a Short is being made
@@ -23,8 +24,8 @@ continued (SIGCONT) when the Short is done. Nothing is killed: files on disk sta
 where it was. A program that was waiting on a network answer while paused may see that call fail and has to retry it.
 
 Settings (environment): SHORTS_REPO (default: ../youtube-shorts-automation beside this repo; if that folder does not
-exist nothing ever waits), SHORT_FIRST_CUTOFF (default: `attempts.last_start` in that repo's config/shorts.json, else
-21:00), SHORT_FIRST_MIN_FREE_MB (default 3000), SHORT_FIRST_POLL seconds (default 30).
+exist nothing ever waits), SHORT_FIRST_START (the hour the Short's job starts, default 06:00), SHORT_FIRST_CUTOFF
+(default: `attempts.last_start` in that repo's config/shorts.json, else 21:00), SHORT_FIRST_MIN_FREE_MB (default 3000), SHORT_FIRST_POLL seconds (default 30).
 """
 import datetime as dt, json, os, signal, subprocess, sys, time
 from pathlib import Path
@@ -46,6 +47,10 @@ def cutoff():
         except Exception:  # noqa: BLE001
             v = "21:00"
     h, m = map(int, v.split(":")); return h, m
+
+
+def start():
+    h, m = map(int, (os.environ.get("SHORT_FIRST_START") or "06:00").split(":")); return h, m
 
 
 def lock_held(path, table="/proc/locks"):
@@ -73,6 +78,8 @@ def busy(t=None):
         return False, "today's Short is queued or posted"
     if (q / f"SKIP_{day}").exists():
         return False, "today is marked as a day without a Short"
+    if (t.hour, t.minute) < start():
+        return False, "today's Short has not started yet"
     if (t.hour, t.minute) >= cutoff():
         return False, "today's Short is not settled, but its cut-off hour has passed"
     return True, "today's Short is not queued yet"

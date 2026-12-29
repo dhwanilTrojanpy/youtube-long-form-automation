@@ -1,0 +1,14 @@
+# The week of one long video (docs/WEEK_PLAN.md). Copy the lines you want into deploy/crontab.local, set the hours,
+# and write the run instructions for each job in deploy/WEEK_PLAN.local.md (git ignores both).
+R=__ROOT__
+
+# Research day: the hottest topic that fits the channel (or the one queued for this week), research, story, script, first fact check
+0 7 * * 2     $R/deploy/run_job.sh long-research --timeout 8 -- $R/deploy/run_agent.sh "Job: long-research. Your instructions are deploy/WEEK_PLAN.local.md."
+# Later that day: the image post about the coming video, only if the script passed its fact check
+30 15 * * 2   $R/deploy/run_job.sh long-post --timeout 2 -- $R/deploy/run_agent.sh "Job: long-post. Your instructions are deploy/WEEK_PLAN.local.md."
+# Update days: same story, no video yet. New facts, claims re-checked, script improved, pictures cleared
+0 7 * * 3,4   $R/deploy/run_job.sh long-update --timeout 8 -- $R/deploy/run_agent.sh "Job: long-update. Your instructions are deploy/WEEK_PLAN.local.md."
+# Build day, just after midnight: last update of the facts, then voice, build, render and every review
+15 0 * * 5    $R/deploy/run_job.sh long-build --timeout 17 --short-first -- $R/deploy/run_agent.sh "Job: long-build. Your instructions are deploy/WEEK_PLAN.local.md."
+# Build day, evening: published only with the owner's approval
+0 18 * * 5    $R/deploy/run_job.sh long-publish --timeout 2 -- $R/deploy/run_agent.sh "Job: long-publish. Your instructions are deploy/WEEK_PLAN.local.md."

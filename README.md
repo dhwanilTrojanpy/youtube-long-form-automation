@@ -175,7 +175,7 @@ It walks the whole procedure and stops at each gate. Or go phase by phase:
 | `/make-video` | look, voice, music, thumbnails, render, build checks |
 | `/review-swarm` | ten fresh agents review, the fixes are applied, repeat until PASS |
 | `/upload-video` | only when you say so, at the visibility you choose |
-| `/community-post` | a teaser post one or two days before, the post on the day and an optional poll, with stills cut from the video; you post them |
+| `/community-post` | a teaser one or two days before as a set of 3 to 5 finished square images (a swipe story, not a text post), the post on the day and an optional poll; you post them |
 
 Long jobs (voice and render) run under a supervisor that survives a closed terminal and resumes where it stopped:
 
@@ -254,6 +254,9 @@ The folder [`deploy/`](deploy/README.md) runs the workflow on an always-on Linux
 - `deploy/run_job.sh` wraps each scheduled job: one copy at a time, a log per day in `logs/cron/`, a time limit, and an email with the last log lines when a job fails.
 - `deploy/approval.py` emails you when a trailer or a finished video is ready, with a small preview attached, and reads your reply. The first word decides: APPROVE, CHANGES or REJECT. Nothing is uploaded without an approved record for that exact file.
 - `deploy/run_agent.sh` starts one unattended Claude Code run with `deploy/AGENT_BRIEF.md`, which says where the run must email you and stop.
+- **A week built around the news** (`docs/WEEK_PLAN.md`, `tools/week_plan.py`, `deploy/crontab.week.example`): research and script on Tuesday, the image post the same afternoon once the script passes its fact check, Wednesday and Thursday spent finding new facts and re-checking the story with no video made yet, and the video built on Friday after a last update of the facts. `week_plan.py may post|update|build` refuses the wrong day's work, and `week_plan.py queue add` hands a chosen topic to a week.
+- **The daily Short comes first** on a machine that makes both (`tools/short_first.py`, `deploy/run_job.sh --short-first`): a heavy long-video job waits until the day's Short is queued, uses the night before the Short starts, and is paused if memory runs short while a Short is being made.
+- **Posts are pictures** (`tools/post_images.py`, `config/post_theme.json`): the teaser is 3 to 5 finished square images with real, free-to-use photos and few words. There is no text-only teaser.
 - `deploy/install_cron.sh` installs the schedule in `deploy/crontab.example`. `deploy/health_check.sh` checks disk space and the Claude sign-in once a day.
 
 Two things to know before you use it. The unattended run skips Claude Code's permission prompts, because nobody is there to answer them, so use a server that holds nothing but this project. And approval by email is only as safe as the mailbox: a reply counts only from an address you list, with the one-time code in the subject, and when the mail provider confirms the sender. Setup, the list of emails you get, and the limits are in [`deploy/README.md`](deploy/README.md).
@@ -412,7 +415,7 @@ The `/study-video` skill is how the style briefs that some rules mention (`STYLE
 | Running | `supervisor.py` (checkpointed runs that resume), `longform_run.py` (one project end to end), `notify.py` (optional email alerts) |
 | Review | `review_pack.py` |
 | Study | `study_video.py`, `study_extra.py`, `study_music.py`, `script_study.py` |
-| Upload and feedback | `upload_youtube.py`, `community_post.py`, `channel_kpis.py`, `kpi_engine.py`, `growth_lab.py` |
+| Upload and feedback | `upload_youtube.py`, `community_post.py`, `post_images.py`, `channel_kpis.py`, `kpi_engine.py`, `growth_lab.py` |
 | Audience simulation | `swarm.py`, `oasis_sim.py` |
 
 Each file starts with a docstring that says what it does and how to call it.

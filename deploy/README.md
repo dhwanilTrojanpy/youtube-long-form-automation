@@ -12,6 +12,7 @@ it only by email, and you decide only by replying to email.
 | `AGENT_BRIEF.md` | What the unattended run does, and the points where it must email you and stop |
 | `health_check.sh` | Daily: disk space, Claude sign-in still working, alerts that could not be sent |
 | `crontab.example`, `install_cron.sh` | The schedule, and the command that installs it |
+| `crontab.week.example` | The week of one long video: research Tuesday, updates Wednesday and Thursday, build Friday (`docs/WEEK_PLAN.md`) |
 
 ## What you get by email
 
