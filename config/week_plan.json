@@ -3,5 +3,5 @@
  "days": {"research": 1, "update": [2], "build": [3], "check": [4]},
  "publish": {"day": 4, "hour": 18},
  "post": {"from_day": 1, "to_day": 3},
- "voice": {"own_recording": false, "_rule": "true: the narrator is the owner. The build waits for a recording in projects/<slug>/recording/ and never falls back to a made-up voice"}
+ "voice": {"own_recording": false, "_rule": "false (the default): the narrator is the channel's own made-up voice and the build never waits for a recording. true: the narrator is the owner; the build waits for a recording in projects/<slug>/recording/ and never falls back to a made-up voice"}
 }

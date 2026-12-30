@@ -22,7 +22,15 @@ built as late as possible and the days before it are spent on the facts.
 - `week_plan.py queue add --week <year>-W<week> --topic "..."` hands a topic to a week: the owner's own choice, or a
   project held over from another week (`--project <folder>`). A week with nothing queued chooses its own topic.
 
-## The owner's own voice
+## The voice
+
+By default (`"voice": {"own_recording": false}`) the narrator is the channel's own made-up voice (`docs/rules/05_VOICE.md`),
+never a copy of a real person's voice. The build does not wait for anybody: it may start as soon as the script is final
+and that day's update is written down, and no step asks for a recording. Say the hard names first: a short take of each,
+checked by transcription, before the full read. Narration is kept sentence by sentence, so a line that changes later
+costs one new take, not a new read. The description says the narrator is an AI voice (rule 8.9).
+
+### The owner's own voice
 
 Set `"voice": {"own_recording": true}` (in `config/week_plan.json`, or privately in `config/week_plan.local.json`) when
 the owner narrates. Then:

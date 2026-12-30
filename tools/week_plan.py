@@ -22,7 +22,8 @@ Gates:
   post    only for this week's project, only after its fact check says PASS, from the research day to the day before the build
   update  only for this week's project, on an update day, once the first fact check exists
   build   only for this week's project, on the build day, with the fact check at PASS and an UPDATES.md entry dated that same day
-          (the last update of the facts comes before the voice). With "voice": {"own_recording": true} it also needs the
+          (the last update of the facts comes before the voice). By default the narrator is the channel's made-up voice and
+          nothing waits for a recording. With "voice": {"own_recording": true} it also needs the
           owner's recording in projects/<slug>/recording/: no recording means the build waits, never a made-up voice instead
           A finished build writes projects/<slug>/BUILT.json; after that the gate says no, so a later scheduled start does nothing
   publish only on the check day, with an UPDATES.md entry dated that day (the last look at the news)

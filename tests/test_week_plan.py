@@ -74,6 +74,13 @@ def test_the_build_gate():
     assert not W.may("build", p, FRI)[0]                                                  # a late build on the check day needs that day's update too
 
 
+def test_by_default_the_build_never_waits_for_a_recording():
+    tmp = fresh(); p = project(tmp, "2027-w02-news-story", "PASS", updates=(THU,))
+    ok, why = W.may("build", p, THU); assert ok and "recording" not in why                # the channel's made-up narrator: nobody is waited for
+    (tmp / "config").mkdir(); (tmp / "config/week_plan.local.json").write_text('{"voice": {"own_recording": false}}')
+    assert W.may("build", p, THU)[0]
+
+
 def test_the_build_waits_for_the_owners_own_recording():
     tmp = fresh(); p = project(tmp, "2027-w02-news-story", "PASS", updates=(THU,))
     (tmp / "config").mkdir(); (tmp / "config/week_plan.local.json").write_text('{"voice": {"own_recording": true}}')
