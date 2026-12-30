@@ -415,7 +415,7 @@ The `/study-video` skill is how the style briefs that some rules mention (`STYLE
 | Running | `supervisor.py` (checkpointed runs that resume), `longform_run.py` (one project end to end), `notify.py` (optional email alerts) |
 | Review | `review_pack.py` |
 | Study | `study_video.py`, `study_extra.py`, `study_music.py`, `script_study.py` |
-| Upload and feedback | `upload_youtube.py`, `community_post.py`, `post_images.py`, `channel_kpis.py`, `kpi_engine.py`, `growth_lab.py` |
+| Upload and feedback | `upload_youtube.py` (refuses any file without an approval record: `APPROVED.json` in `projects/<slug>/` with the file's SHA-256 and the owner's words; no option skips it), `community_post.py`, `post_images.py`, `channel_kpis.py`, `kpi_engine.py`, `growth_lab.py` |
 | Audience simulation | `swarm.py`, `oasis_sim.py` |
 
 Each file starts with a docstring that says what it does and how to call it.
