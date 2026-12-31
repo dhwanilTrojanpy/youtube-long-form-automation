@@ -13,7 +13,9 @@ The machine is busy with the Short when:
   kernel's lock table and never by taking the lock, so it cannot get in the Short's way. A lock file left behind by a job
   that crashed is held by nobody, so it blocks nothing; or
 - today's Short is not settled yet, between the hour its job starts and the cut-off hour: settled means
-  queue/<today>/upload.json exists (queued or posted) or queue/SKIP_<today> exists (a day without a Short).
+  queue/<today>/upload.json exists (queued or posted), a Short was put in the queue today for a later day, or
+  queue/SKIP_<today> exists (a day without a Short). A weekday on which no Short is made never waits: see
+  SHORT_FIRST_DAYS below.
 Before the start hour the machine is free (a job that begins after midnight can use the night), and after the cut-off
 the wait ends by itself, unless a Short is still being made at that minute.
 
@@ -25,7 +27,9 @@ where it was. A program that was waiting on a network answer while paused may se
 
 Settings (environment): SHORTS_REPO (default: ../youtube-shorts-automation beside this repo; if that folder does not
 exist nothing ever waits), SHORT_FIRST_START (the hour the Short's job starts, default 06:00), SHORT_FIRST_CUTOFF
-(default: `attempts.last_start` in that repo's config/shorts.json, else 21:00), SHORT_FIRST_MIN_FREE_MB (default 3000), SHORT_FIRST_POLL seconds (default 30).
+(default: `attempts.last_start` in that repo's config/shorts.json, else 21:00), SHORT_FIRST_DAYS (the weekdays a Short is
+made, 0 = Monday, for example 6,1,4; default: `making.days` in that config, else the day before each of its
+`posting.days`, else every day), SHORT_FIRST_MIN_FREE_MB (default 3000), SHORT_FIRST_POLL seconds (default 30).
 """
 import datetime as dt, json, os, signal, subprocess, sys, time
 from pathlib import Path
@@ -53,6 +57,32 @@ def start():
     h, m = map(int, (os.environ.get("SHORT_FIRST_START") or "06:00").split(":")); return h, m
 
 
+def make_days():
+    """The weekdays (0 = Monday) on which a Short is made, or None for every day."""
+    v = os.environ.get("SHORT_FIRST_DAYS")
+    if v:
+        return {int(x) % 7 for x in v.split(",") if x.strip()}
+    try:
+        c = json.loads((shorts_repo() / "config/shorts.json").read_text())
+    except Exception:  # noqa: BLE001
+        return None
+    d = (c.get("making") or {}).get("days")
+    if d is not None:
+        return {int(x) % 7 for x in d}
+    d = (c.get("posting") or {}).get("days")
+    if d is not None:                              # a Short is made the day before it is posted
+        return {(int(x) - 1) % 7 for x in d}
+    return None
+
+
+def queued_today(q, t):
+    """True if a Short was put in the queue today, for whatever posting day."""
+    try:
+        return any(dt.date.fromtimestamp(f.stat().st_mtime) == t.date() for f in q.glob("*/upload.json"))
+    except OSError:
+        return False
+
+
 def lock_held(path, table="/proc/locks"):
     """True if some live process holds a lock on this file. Reads the kernel's table; takes no lock itself."""
     try:
@@ -78,6 +108,11 @@ def busy(t=None):
         return False, "today's Short is queued or posted"
     if (q / f"SKIP_{day}").exists():
         return False, "today is marked as a day without a Short"
+    days = make_days()
+    if days is not None and t.weekday() not in days:
+        return False, "no Short is made on this weekday"
+    if queued_today(q, t):
+        return False, "today's Short is queued for its posting day"
     if (t.hour, t.minute) < start():
         return False, "today's Short has not started yet"
     if (t.hour, t.minute) >= cutoff():

@@ -44,6 +44,27 @@ def test_a_skipped_day_and_the_cut_off_end_the_wait():
     assert F.busy(at(11)) == (False, "today is marked as a day without a Short")
 
 
+def test_a_weekday_without_a_short_never_waits():
+    tmp = repo(); (tmp / "config").mkdir()                  # 2026-12-29 is a Tuesday (1), 2026-12-31 a Thursday (3)
+    (tmp / "config/shorts.json").write_text('{"posting": {"days": [0, 2, 5]}}')
+    assert F.busy(at(11)) == (True, "today's Short is not queued yet")           # made the day before a posting day
+    assert F.busy(dt.datetime(2026, 12, 31, 11)) == (False, "no Short is made on this weekday")
+    (tmp / "config/shorts.json").write_text('{"posting": {"days": [0, 2, 5]}, "making": {"days": [3]}}')
+    assert F.busy(dt.datetime(2026, 12, 31, 11))[0] and not F.busy(at(11))[0]
+    os.environ["SHORT_FIRST_DAYS"] = "1"
+    try:
+        assert F.busy(at(11))[0] and not F.busy(dt.datetime(2026, 12, 31, 11))[0]
+    finally:
+        del os.environ["SHORT_FIRST_DAYS"]
+
+
+def test_a_short_queued_today_for_a_later_day_ends_the_wait():
+    tmp = repo(); now = dt.datetime.now().replace(hour=11, minute=0)
+    assert F.busy(now)[0]
+    (tmp / "queue/2099-01-01").mkdir(); (tmp / "queue/2099-01-01/upload.json").write_text("{}")
+    assert F.busy(now) == (False, "today's Short is queued for its posting day")
+
+
 def test_the_night_before_the_shorts_start_hour_is_free():
     tmp = repo()
     assert F.busy(at(0, 15)) == (False, "today's Short has not started yet") and not F.busy(at(5, 59))[0]
