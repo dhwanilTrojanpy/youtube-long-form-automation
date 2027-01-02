@@ -40,7 +40,7 @@ Status:
 The channel tells what the record shows. It does not accuse. For every person or organisation named:
 - Wrongdoing is stated only as a conviction, an official finding, or "alleged", "accused", "charged" with who alleges it. A charge is never told as guilt. Give the outcome when there is one, including acquittals and dropped cases.
 - Motives and private thoughts are never stated as fact. Use what the person said or did, or attribute the reading ("prosecutors argued", "his rivals said").
-- Their own response or denial is included when one exists. If they have not responded, say so.
+- Their own response or denial is included when one exists. If they have not responded, say so. It stands in the same scene as the report it answers, not chapters later.
 - Questions and thumbnails cannot do what statements may not: no "Did X steal...?", no verdict words, no guilt implied by placing a face beside a crime word.
 - "Behind the scenes" lines rest on a document, a named account or on-record reporting. No "sources say" without a link, no guessing, no conspiracy framing.
 - Private people caught in a public moment: tell the event and what followed. No mocking, no home, family or workplace details beyond what the record already makes central, nothing that invites harassment.
