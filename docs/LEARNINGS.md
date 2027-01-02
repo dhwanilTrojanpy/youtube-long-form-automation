@@ -9,6 +9,8 @@ the videos.
 
 ## 2026-12-30
 
+- **A description has room for 5,000 characters, and sources can fill it.** Changed: when the links do not fit,
+  official records stay first and the full list is saved beside the video.
 - **Free, usable film for politics and history exists:** government films on Wikimedia Commons and old newsreels on
   the Internet Archive. Check every quote against the recording and look at a frame of every cut, because newsreel
   cuts land seconds early. Evidence: medium.
