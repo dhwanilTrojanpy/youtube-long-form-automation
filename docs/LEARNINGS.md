@@ -9,6 +9,10 @@ the videos.
 
 ## 2027-01-01
 
+- **A job that commits "when something changed" commits nothing if no step writes the file it watches.** For four
+  nights the nightly commit job ran, found no change and was right: lessons went only into private working notes,
+  and this file did not exist. Evidence: strong (the job's own log). Changed: agents add real lessons here at the
+  end of a run, each lesson is committed when its job ends, and the job's log carries dates.
 - **A trailer that passes review can still bore the person who watches it.** Reviewers gave a trailer 7 of 10; the
   owner watched it and found it neither interesting nor thrilling. A new one, built as short scenes with a stronger
   music bed, replaced it the same day. Evidence: weak, one video. Practice: build the trailer and show it on its
