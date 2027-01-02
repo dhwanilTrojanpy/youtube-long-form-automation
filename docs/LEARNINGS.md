@@ -9,6 +9,9 @@ the videos.
 
 ## 2027-01-01
 
+- **A check that reads a hand-made list does not see the pictures.** The bystander check passed a street clip with a
+  recognisable passer-by beside a weapons claim, because the clip was not on its list. Evidence: medium. Practice:
+  every street clip is looked at by eye, and every outlet named on screen is checked against the saved page.
 - **A library track that carries the opening must be credited like any other.** Changed: the description builder now
   credits it by name and licence and no longer calls the opening music the channel's own.
 
