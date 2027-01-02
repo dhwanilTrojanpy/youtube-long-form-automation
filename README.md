@@ -355,6 +355,7 @@ The best trailers are then written by hand for their story: copy the template, c
 | # | Covers | File |
 |---|---|---|
 | | The numbered procedure for every video | [`docs/RULEBOOK.md`](docs/RULEBOOK.md) |
+| | Dated lessons from builds, fact checks and review rounds: what was learned, the evidence, what it changed | [`docs/LEARNINGS.md`](docs/LEARNINGS.md) |
 | 00 | What YouTube removes, strikes or will not monetise | [`docs/rules/00_YOUTUBE_PLATFORM_RULES.md`](docs/rules/00_YOUTUBE_PLATFORM_RULES.md) |
 | 01 | Topic radar, the topic tests, fairness for living people, source grading, fact-check gates, corrections | [`docs/rules/01_RESEARCH.md`](docs/rules/01_RESEARCH.md) |
 | 02 | Storytelling: three video kinds, say-then-show, delivery, the trailer, endings | [`docs/rules/02_STORYTELLING.md`](docs/rules/02_STORYTELLING.md) |
@@ -407,7 +408,7 @@ The `/study-video` skill is how the style briefs that some rules mention (`STYLE
 | Research | `news_radar.py` (stories, confirmation, interest, safety), `deep_research.py` (trends), `research.py` (YouTube search), `topic_check.py` (demand numbers), `angle_finder.py` (unique angle), `uniqueness.py` (repeat guard), `policy_watch.py` |
 | Sources | `polite_fetch.py` (every download goes through it: rate limits, no private words in headers), `capture_page.py` (headline and page captures), `pdf_page.py`, `footage.py` (archive and official film), `media.py` (free-licence photos), `cutout.py` |
 | Script checks | `script_delivery.py` (23 delivery rules), `bystander_check.py`, `trailer_check.py` |
-| Voice | `tts.py` (narration, sentence by sentence), `tts_chatterbox.py`, `voice_depth.py` (finishing chains), `owner_voice.py` (prepare your own voice sample, if you use one), `voice_check.py`, `voice_respeak.py`, `final_listen.py` |
+| Voice | `tts.py` (narration, sentence by sentence), `tts_chatterbox.py`, `voice_depth.py` (finishing chains), `owner_voice.py` (prepare your own voice sample, if you use one), `owner_voice_parts.py` (places sentences read in an AI version of your own voice; works only with your written permission in a private file that git ignores), `voice_check.py`, `voice_respeak.py`, `final_listen.py` |
 | Music and sound | `music.py` (cue generator), `theme_music.py`, `trailer_cue.py` (the trailer ramp and its check), `music_audition.py`, `sfx.py` |
 | Engine | `longform.py` (the collage engine: looks, scenes, mix, checks), `longform_opening.py` (opening engines), `longform_render.py` (segments with resume), `render.py`, `make_video.py` (the entry point), `finish.py`, `clip_finish.py` |
 | Brand and packaging | `longform_brand.py`, `thumb_studio.py`, `thumb_compose.py`, `anim_compare.py` |
