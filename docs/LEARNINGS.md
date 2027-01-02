@@ -9,6 +9,8 @@ the videos.
 
 ## 2026-12-31
 
+- **Date a news report by the agency's own dateline, never by a reprint.** A reprint carried the next day's date; the
+  wrong weekday reached the narration and cost a render. Evidence: strong.
 - **When a line repeats a report about a country or a person, give that side's answer in the same scene.** A script
   named a government twice and left out its denial. Evidence: medium. Practice: part of the fact check.
 - **A clip shorter than its slot stands still on its last frame.** A review found about 45 such places in one film.
