@@ -60,7 +60,7 @@ Most sentences short or medium. One idea each. After two long ones, a short one.
 Why: same-length sentences drone; variety makes "music". [Gary Provost](https://www.unr.edu/writing-speaking-center/writing-speaking-resources/sentence-variety). Listeners cannot re-read, so broadcast writing uses short and medium sentences with breaks of sound between them. [Writing for the ear](https://human.libretexts.org/Courses/Southern_Illinois_University/The_OER_Guide_to_Media_Writing/07%3A_Writing_for_Audiovisual_Media/7.01%3A_Writing_for_the_ear)
 
 **R10. Threes, echoes and rhyme, used sparingly.**
-A list of three lands. A fourth item weakens it. One crafted line per section at most: a mirror, an echo, a near-rhyme. One refrain per video, 2 to 5 words, returning 3 or 4 times and closing the video. If the line needs explaining, or if it bends a fact, cut it.
+A list of three lands. A fourth item weakens it. A numbered list of opinions late in the video is where reviewers playing viewers stopped watching (one video, weak evidence): give each opinion its own picture and reason, or keep the two that disagree. One crafted line per section at most: a mirror, an echo, a near-rhyme. One refrain per video, 2 to 5 words, returning 3 or 4 times and closing the video. If the line needs explaining, or if it bends a fact, cut it.
 Why: owner, 2026-12-23: "the best speaker, who plays with the words". The measured references do it with couplet-like lines. Too many and they stop landing. Details in `04_STYLE.md`, "The speaker".
 
 **R11. Let real voices and music carry part of the load.**
