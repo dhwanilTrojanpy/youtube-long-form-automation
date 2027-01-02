@@ -9,6 +9,10 @@ the videos.
 
 ## 2027-01-01
 
+- **A trailer that passes review can still bore the person who watches it.** Reviewers gave a trailer 7 of 10; the
+  owner watched it and found it neither interesting nor thrilling. A new one, built as short scenes with a stronger
+  music bed, replaced it the same day. Evidence: weak, one video. Practice: build the trailer and show it on its
+  own before the full film is rendered around it, so a "no" costs an hour and not a render.
 - **A numbered list of opinions late in a film is where viewers leave.** In the third review round, two of three
   imagined viewers stopped watching inside a list of five expert opinions near the three-quarter mark. Evidence: weak
   (reviewers playing viewers, not real watch data). Practice: give each opinion its own picture and reason to exist,
