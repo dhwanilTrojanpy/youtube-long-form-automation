@@ -9,6 +9,9 @@ the videos.
 
 ## 2026-12-30
 
+- **Free, usable film for politics and history exists:** government films on Wikimedia Commons and old newsreels on
+  the Internet Archive. Check every quote against the recording and look at a frame of every cut, because newsreel
+  cuts land seconds early. Evidence: medium.
 - **No upload without an approval record for the exact file.** Changed: the uploader compares the file's hash with
   the owner's recorded yes and refuses otherwise.
 
