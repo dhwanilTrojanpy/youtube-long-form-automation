@@ -13,6 +13,10 @@ try:
     model = ChatterboxTTS.from_pretrained(device=dev)
 except Exception:
     dev = "cpu"; model = ChatterboxTTS.from_pretrained(device=dev)
+# Do not run the token half in 8 bit to save time (tried 2026-12-30): its next-token odds drift far from full precision
+# (mean KL 0.37) and about 1 sentence in 3 came out with repeated or garbled words. Full precision: about 0.2 s a token on 4 free threads.
+if os.environ.get("TTS_THREADS"):
+    torch.set_num_threads(int(os.environ["TTS_THREADS"]))
 durs = []
 for i, s in enumerate(cfg["sentences"]):
     kw = dict(exaggeration=cfg.get("exaggeration", 0.5), cfg_weight=cfg.get("cfg_weight", 0.5))
@@ -21,7 +25,7 @@ for i, s in enumerate(cfg["sentences"]):
         kw.update({k: float(s[k]) for k in ("exaggeration", "cfg_weight") if s.get(k) is not None})
         p = s.get("out") or p  # chunked narration (tts.sheet_parts): each sentence goes to its own file as soon as it is made
         seed = int(s.get("seed", seed)); s = s["text"]
-    if cfg.get("voice_ref"):
+    if cfg.get("voice_ref") and i == 0:  # the voice clip is read once; every later sentence reuses it (same sound, about 3 s less a sentence)
         kw["audio_prompt_path"] = cfg["voice_ref"]
     torch.manual_seed(seed)  # same seed every sentence = same voice character in every video
     wav = model.generate(s, **kw)
