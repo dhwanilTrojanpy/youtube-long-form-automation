@@ -71,5 +71,8 @@ if __name__ == "__main__":
         ok = send("Channel automation: email test", "If you can read this, alerts and reports will reach you.")
         sys.exit(0 if ok else 1)
     a = sys.argv[1:]; att = a[a.index("--attach") + 1:] if "--attach" in a else []
-    body = a[1]; body = Path(body).read_text() if Path(body).exists() else body
+    body = a[1]
+    try:
+        if Path(body).is_file(): body = Path(body).read_text()
+    except (OSError, ValueError): pass          # a long text is a body, not a file name
     sys.exit(0 if send(a[0], body, att) else 1)
