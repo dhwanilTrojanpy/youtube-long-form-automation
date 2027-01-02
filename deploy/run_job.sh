@@ -50,6 +50,7 @@ if [ "$SHORT_FIRST" = 1 ] && [ -f tools/short_first.py ]; then
   set -- "$PY" tools/short_first.py run -- "$@"
 fi
 
+find /tmp -maxdepth 1 -user "$(id -un)" -name 'remotion-webpack-bundle-*' -mmin +1500 -exec rm -rf {} + 2>/dev/null   # render caches older than a day: the temp folder has a size limit, and a full one stops a build
 [ -x deploy/pull_first.sh ] && deploy/pull_first.sh "$NAME"
 [ -x deploy/sync_skills.sh ] && deploy/sync_skills.sh >> "$LOG" 2>&1
 
