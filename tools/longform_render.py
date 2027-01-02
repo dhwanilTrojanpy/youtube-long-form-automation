@@ -10,7 +10,7 @@ and the finished sound mix is added once at the end. The joined file is checked 
 
 Progress: one line per segment in the log, and <seg_dir>/progress.json.
 """
-import hashlib, json, os, subprocess, time
+import hashlib, json, os, subprocess, tempfile, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -63,8 +63,12 @@ def render_segments(comp, out_mp4, props_json, total_frames, fps, audio, seg_dir
             tmp = f.with_name(f.stem + ".part.mp4"); tmp.unlink(missing_ok=True)
             c = conc if attempt == 0 else max(1, conc // 2)
             cmd = ["npx", "remotion", "render", "src/index.ts", comp, str(tmp.resolve()), f"--props={Path(props_json).resolve()}", "--log=error", "--muted",
-                   f"--frames={a}-{b}", f"--timeout={os.environ.get('RENDER_TIMEOUT', '120000')}", f"--concurrency={c}"]
-            rc = subprocess.run(cmd, cwd=RM).returncode
+                   f"--frames={a}-{b}", f"--timeout={os.environ.get('RENDER_TIMEOUT', '120000')}", f"--concurrency={c}",
+                   "--offthreadvideo-cache-size-in-bytes=1600000000"]  # by default half of the free memory: that ended in an out-of-memory kill on 31 December 2026
+            # Remotion's bundle and half-made video go on the project disk: /tmp is a RAM disk with a per-user limit; when it is full (write error -122) FFmpeg quits (EPIPE)
+            scratch = ROOT / ".cache/tmp"; scratch.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory(prefix="r", dir=scratch, ignore_cleanup_errors=True) as td:
+                rc = subprocess.run(cmd, cwd=RM, env=dict(os.environ, TMPDIR=td)).returncode
             got = frames_of(tmp) if tmp.exists() else -1
             if rc == 0 and got == b - a + 1:
                 os.replace(tmp, f); break
