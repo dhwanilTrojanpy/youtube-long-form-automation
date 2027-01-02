@@ -52,7 +52,10 @@ def align(wav, project):
     from faster_whisper import WhisperModel
     project = Path(project); nar = json.loads((project / "narration.json").read_text())
     sents = [(sc["id"], s.strip()) for sc in nar["scenes"] for s in re.split(r"(?<=[.!?])\s+", sc.get("text", "")) if s.strip()]
-    segs, _ = WhisperModel("small.en", compute_type="int8").transcribe(str(wav), word_timestamps=True)
+    import numpy as np
+    # decoded with ffmpeg first: faster_whisper cannot open a file path with the installed PyAV
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    segs, _ = WhisperModel("small.en", compute_type="int8").transcribe(np.frombuffer(raw, np.float32), word_timestamps=True)
     words = [(re.sub(r"[^a-z0-9]", "", w.word.lower()), w.start, w.end) for s in segs for w in s.words]
     words = [w for w in words if w[0]]
     out, miss, pos = [], [], 0
