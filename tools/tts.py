@@ -212,6 +212,8 @@ def narrate(scenes, out_wav, voice="bm_george", speed=1.0, sentence_gap=0.28, sc
         chunks.append(extra); t += scene_gap - sentence_gap
         timeline.append({"index": i, "start": round(sc_start, 3), "end": round(t, 3), "words": words})
     audio = np.concatenate(chunks)
+    import room_tone
+    audio = room_tone.fill(audio, SR)   # pauses keep the take's room tone; never a gap of exactly nothing
     sf.write(str(out_wav), audio, SR)
     return {"duration": round(len(audio) / SR, 3), "scenes": timeline, "engine": ENGINE["name"]}
 
@@ -507,6 +509,8 @@ def narrate_sheet(scenes, out_wav, voice="cb:am_michael", align=True, parts_dir=
         silence(float(sc.get("tail", 0.0)))
         timeline.append({"index": i, "start": round(sc_start, 3), "end": round(t, 3), "voice_end": round(voice_end, 3), "words": words})
     audio = np.concatenate(chunks) if chunks else np.zeros(SR, np.float32)
+    import room_tone
+    audio = room_tone.fill(audio, SR)   # pauses keep the take's room tone; never a gap of exactly nothing
     sf.write(str(out_wav), audio, SR)
     return {"duration": round(len(audio) / SR, 3), "scenes": timeline, "spans": spans, "engine": ENGINE["name"]}
 
