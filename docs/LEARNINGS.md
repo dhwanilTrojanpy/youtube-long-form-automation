@@ -9,6 +9,8 @@ the videos.
 
 ## 2026-12-31
 
+- **A render that dies with a write error may have filled a small temp disk.** Evidence: strong. Changed: render
+  temp files go to a folder on the project disk.
 - **Do not run the voice model's token half in 8 bit to save time.** About one sentence in three came out with
   repeated or garbled words. Evidence: strong (measured on one machine).
 - **A weekday with no Short must not hold up the long build.** The "Short first" rule waited for a Short on a day
