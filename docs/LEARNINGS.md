@@ -9,6 +9,8 @@ the videos.
 
 ## 2026-12-31
 
+- **When a line repeats a report about a country or a person, give that side's answer in the same scene.** A script
+  named a government twice and left out its denial. Evidence: medium. Practice: part of the fact check.
 - **A clip shorter than its slot stands still on its last frame.** A review found about 45 such places in one film.
   Evidence: strong. Changed: the build slows scenery clips to fill the slot (never below half speed, never a person
   speaking) and logs `CLIP RUNS OUT` for what is still too short.
