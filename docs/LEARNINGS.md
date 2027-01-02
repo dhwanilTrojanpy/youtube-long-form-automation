@@ -9,6 +9,9 @@ the videos.
 
 ## 2026-12-31
 
+- **A clip shorter than its slot stands still on its last frame.** A review found about 45 such places in one film.
+  Evidence: strong. Changed: the build slows scenery clips to fill the slot (never below half speed, never a person
+  speaking) and logs `CLIP RUNS OUT` for what is still too short.
 - **Run nothing heavy beside a long render.** A speed test beside a render got the render killed for memory.
   Evidence: strong. Changed: the renderer's video cache has a fixed size.
 - **A render that dies with a write error may have filled a small temp disk.** Evidence: strong. Changed: render
