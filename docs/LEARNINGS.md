@@ -9,6 +9,9 @@ the videos.
 
 ## 2027-01-01
 
+- **A picture-only fix does not need a full render.** Re-rendering only the 39 changed seconds and cutting them in at
+  keyframes, with the sound copied unchanged, took 8 minutes; a full render of the same film takes about 3 hours.
+  Evidence: medium, done once.
 - **A check that reads a hand-made list does not see the pictures.** The bystander check passed a street clip with a
   recognisable passer-by beside a weapons claim, because the clip was not on its list. Evidence: medium. Practice:
   every street clip is looked at by eye, and every outlet named on screen is checked against the saved page.
