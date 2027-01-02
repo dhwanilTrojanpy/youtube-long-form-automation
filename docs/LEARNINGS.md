@@ -9,6 +9,8 @@ the videos.
 
 ## 2026-12-31
 
+- **Run nothing heavy beside a long render.** A speed test beside a render got the render killed for memory.
+  Evidence: strong. Changed: the renderer's video cache has a fixed size.
 - **A render that dies with a write error may have filled a small temp disk.** Evidence: strong. Changed: render
   temp files go to a folder on the project disk.
 - **Do not run the voice model's token half in 8 bit to save time.** About one sentence in three came out with
