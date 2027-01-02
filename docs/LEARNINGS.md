@@ -9,6 +9,8 @@ the videos.
 
 ## 2027-01-01
 
+- **Check that people named by their office still hold it.** An official was due to change jobs on the planned
+  release day. Evidence: medium. Practice: the line carries a date or the past tense.
 - **A picture-only fix does not need a full render.** Re-rendering only the 39 changed seconds and cutting them in at
   keyframes, with the sound copied unchanged, took 8 minutes; a full render of the same film takes about 3 hours.
   Evidence: medium, done once.
