@@ -9,6 +9,11 @@ the videos.
 
 ## 2027-01-01
 
+- **Three review rounds each found new faults.** Scores rose (6.4, 7.0, 7.6 of 10) but never reached the pass mark
+  of 8. The worst faults were ones a script check could have caught before any render: a bystander's face behind a
+  serious claim, the accused side's answer missing, no source under a quote. Evidence: medium. Practice: those three
+  are checked in the script and the edit plan before the first render. The rule stays two rounds, then the owner
+  decides.
 - **Read the "not yet known" lines again on release day.** One such line in a description was overtaken by events
   within hours of release. Evidence: medium. Practice: the release-day check reads the description as well as the
   spoken lines.
