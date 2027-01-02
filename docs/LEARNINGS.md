@@ -9,6 +9,10 @@ the videos.
 
 ## 2027-01-01
 
+- **A numbered list of opinions late in a film is where viewers leave.** In the third review round, two of three
+  imagined viewers stopped watching inside a list of five expert opinions near the three-quarter mark. Evidence: weak
+  (reviewers playing viewers, not real watch data). Practice: give each opinion its own picture and reason to exist,
+  or cut the list to the two that disagree.
 - **Three review rounds each found new faults.** Scores rose (6.4, 7.0, 7.6 of 10) but never reached the pass mark
   of 8. The worst faults were ones a script check could have caught before any render: a bystander's face behind a
   serious claim, the accused side's answer missing, no source under a quote. Evidence: medium. Practice: those three
