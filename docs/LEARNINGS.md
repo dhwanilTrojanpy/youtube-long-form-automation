@@ -9,6 +9,9 @@ the videos.
 
 ## 2027-01-01
 
+- **Read the "not yet known" lines again on release day.** One such line in a description was overtaken by events
+  within hours of release. Evidence: medium. Practice: the release-day check reads the description as well as the
+  spoken lines.
 - **Check that people named by their office still hold it.** An official was due to change jobs on the planned
   release day. Evidence: medium. Practice: the line carries a date or the past tense.
 - **A picture-only fix does not need a full render.** Re-rendering only the 39 changed seconds and cutting them in at
