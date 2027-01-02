@@ -9,5 +9,7 @@ the videos.
 
 ## 2026-12-29
 
+- **The obvious title is taken.** A look-alike search found six existing videos for the obvious phrase and one for a
+  more exact angle. Evidence: weak, and no view numbers yet to say whether the exact angle is also clicked.
 - **In an image post, a document excerpt cut through a line reads as a mistake.** Show whole lines with page margins,
   and crop photos so the face sits in the top 45 percent, above the words. Evidence: weak, one reviewer.
