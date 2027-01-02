@@ -9,6 +9,8 @@ the videos.
 
 ## 2026-12-30
 
+- **What a fact checker blocks most:** words added inside a quote, an order of speakers or a reply nobody reported,
+  and a claim without saying whose account it is. Evidence: medium, one script.
 - **A description has room for 5,000 characters, and sources can fill it.** Changed: when the links do not fit,
   official records stay first and the full list is saved beside the video.
 - **Free, usable film for politics and history exists:** government films on Wikimedia Commons and old newsreels on
