@@ -752,7 +752,9 @@ def music_credit_lines(script):
     """One line per library track in the exact form of rule 6.8.7, from the track's own credit file; without library
     tracks: "Music and effects: made by this channel."."""
     lines, groups, own_ = [], {}, False
-    for c in ((script.get("music") or {}).get("chapters") or []):
+    op_ = str((script.get("music") or {}).get("opening_file") or "")
+    lib_op = "music/library/" in op_   # a library track carries the opening: it is credited like the others, never as ours
+    for c in ([{"file": op_, "title": (script.get("music") or {}).get("opening_title")}] if lib_op else []) + list((script.get("music") or {}).get("chapters") or []):
         if not (isinstance(c, dict) and c.get("file")):
             continue
         f = Path(c["file"]) if Path(c["file"]).is_absolute() else ROOT / c["file"]
@@ -774,6 +776,8 @@ def music_credit_lines(script):
         site = "https://incompetech.com" if "MacLeod" in artist else ""
         names = ", ".join(f'"{t}"' for t in dict.fromkeys(titles))
         lines = [f'Music: {names} by {artist}' + (f' ({site})' if site else '') + f'. Licensed under {lic} ({lic_url}). Edited.']
+    if lib_op and not own_:
+        return lines + ["Effects: made by this channel."]
     if own_ or (script.get("music") or {}).get("opening_file"):
         return (lines + ["Theme music and effects: made by this channel for this video."]) if lines else ["Music and effects: made by this channel."]
     return (lines + ["Opening cue and effects: made by this channel."]) if lines else ["Music and effects: made by this channel."]
@@ -1279,6 +1283,10 @@ def narrate(scenes, voice, work, log=print):
     changed line speaks only that line; a changed gap speaks nothing. Progress: work/long/voice_progress.json."""
     import tts
     prep = prepare_scenes(scenes)
+    own = tts.owner_voice()
+    if own and voice == own["voice"]:   # the owner's voice copy keeps its own approved finish and speed in every scene
+        for s in prep:
+            s["pace"] = float(own.get("pace", 1.0)); s["fx"] = own.get("fx"); s["fx_semitones"] = own.get("fx_semitones", 0.0); s["fx_formant"] = own.get("fx_formant", 1.0)
     key = [[s.get(k) for k in ("narration", "pace", "exaggeration", "cfg_weight", "gap_before", "gap_after", "sentence_gap", "min_seconds", "tail")] for s in prep]
     h = hashlib.md5(json.dumps([key, voice]).encode()).hexdigest()[:10]
     wav, tlp = work / f"voice_{h}.wav", work / f"timeline_{h}.json"
@@ -1906,7 +1914,7 @@ MIX = {"body_under": -15.8, "body_lift": 11.9, "opening_under": -10.5, "opening_
 
 
 def mix_audio(voice_wav, timeline, shots, scenes, out_m4a, work, model="collage", seed=1, log=print, style=None, extra_fx=None, plan=None,
-              reel=False, fade_out_s=None):
+              reel=False, fade_out_s=None, trailer_cues=None):
     """Voice with real silences + the clips' own sound + music that follows the gaps + effects on arriving elements.
     Every stem is first held at a steady level, then the whole music bus follows the voice: a fixed distance under the
     narrator while he speaks (measured and corrected scene by scene), up within 0.3 s when he stops, down again 0.25 s
@@ -1949,6 +1957,8 @@ def mix_audio(voice_wav, timeline, shots, scenes, out_m4a, work, model="collage"
     title = next((s for s in shots if is_title(s)), None)
     # an assemble title lands when its pieces have locked, not when the shot starts: the opening cue builds to that moment
     title_at = (title["start"] + (title["data"].get("title_frame", 0) / FPS if (title["kind"] == "assemble" or reveal_style(title["kind"], title["data"])) else 0.0)) if title else None
+    if trailer_cues and title_at is not None:   # a hand-written trailer: its title lands this many seconds after the title line starts
+        title_at += float((plan or {}).get("title_land_s", 0.0))
     body_start = op_end
     quiet = np.ones_like(act)  # 0 = music fully off
     breaks = [tl["start"] for sc, tl in zip(scenes, timeline["scenes"]) if sc.get("chapter") or sc.get("section_break")]
@@ -2182,8 +2192,17 @@ def mix_audio(voice_wav, timeline, shots, scenes, out_m4a, work, model="collage"
         L = len(kit["riser"]) / SR
         hit("riser", max(0.0, t - L), db, free=True)
 
+    if trailer_cues:   # the hand-written trailer has its own scenes: a soft sweep as each arrives, a rise and the hit on the title
+        ts_ = sorted(v[0] for v in trailer_cues.values())
+        for t in ts_[1:-1]:
+            hit("whoosh", t - 0.3, -15)
+        if title_at is not None:
+            rise_into(title_at, -13)
+            hit("hit", title_at, -4, gap=0.05)
     for s in shots:
         k, d, t = s["kind"], s["data"], s["start"]
+        if trailer_cues and t < op_end - 0.05:
+            continue
         if clipmask[min(len(clipmask) - 1, int(t * 100))] and not (k in CLIP_KINDS and d.get("own_audio")):
             continue
         if reveal_style(k, d):   # the title or closing reveal: small sounds while it builds, a rise, the impact as the title lands
@@ -2494,6 +2513,8 @@ def stage_media(project, shots, job, slug, log=print):
             st_b = stage(bp) if bp else None
             if st_b:
                 b_["video" if str(bp).lower().endswith(VIDEO_EXT) else "img"] = st_b
+                if str(bp).lower().endswith(VIDEO_EXT):
+                    fill_clip(b_, find_file(project, bp), s, log, floor=0.42)
                 if size_of(st_b):
                     b_["w"], b_["h"] = size_of(st_b)
                 if b_.get("focus") is None and focus_of(None, bp) is not None:
@@ -2547,6 +2568,7 @@ def stage_media(project, shots, job, slug, log=print):
             c_ = credit_of(find_file(project, p) or "")
             if str(p).lower().endswith(VIDEO_EXT):
                 d["video"] = st
+                fill_clip(d, find_file(project, p), s, log)
             else:
                 d["img"] = st
                 if size_of(st):
@@ -2863,9 +2885,65 @@ def fmt_ts(sec):
     sec = int(sec); return f"{sec // 60}:{sec % 60:02d}"
 
 
+def fit_sources(desc, sources, limit=4900):
+    """The description lines with as many "Sources:" links as fit in `limit` characters (YouTube's own limit is 5,000).
+    When some must go, official records (.gov, .edu, .mil, un.org) stay first (rule 8.2.7: primary sources first).
+    Returns (lines, number of different sources left out)."""
+    links = [f"- {x}" for x in dict.fromkeys(str(x) for x in sources)]
+    at = desc.index("Sources:") + 1
+    head, tail = desc[:at], desc[at + len(sources):]
+    if len("\n".join(head + links + tail)) <= limit:
+        return head + links + tail, 0
+    head[-1] = "Main sources:"
+    primary = re.compile(r"https?://(?:[\w-]+\.)*(?:gov|edu|mil|gov\.uk|un\.org)(?:[/:]|$)")
+    keep, room = [], limit - len("\n".join(head + tail))
+    for x in sorted(links, key=lambda x: not primary.search(x)):
+        if len(x) + 1 <= room:
+            keep.append(x); room -= len(x) + 1
+    return head + keep + tail, len(links) - len(keep)
+
+
+def tidy_srt(path):
+    """Letters the voice reads one by one stand together in the subtitles: "a C" / "I A plan." becomes "a" / "CIA plan."."""
+    cues = [c.split("\n") for c in Path(path).read_text(encoding="utf-8").strip().split("\n\n")]
+    for a, b in zip(cues, cues[1:]):
+        if len(a) < 3 or len(b) < 3 or not re.match(r"[A-Z](['’]s)?[.,?!:;]*(\s|$)", b[2]):
+            continue
+        while (m := re.search(r"^(.+) ([A-Z])$", a[-1])):
+            a[-1], b[2] = m.group(1), f"{m.group(2)} {b[2]}"
+    out = "\n\n".join("\n".join(c[:2] + [re.sub(r"\b[A-Z](?: [A-Z]\b)+", lambda m: m.group(0).replace(" ", ""), x) for x in c[2:]]) for c in cues)
+    Path(path).write_text(out + "\n", encoding="utf-8")
+
+
+def fill_clip(d, path, shot, log, floor=0.5):
+    """A clip shorter than its shot would stand still on its last frame (review of 31 December 2026: 45 places in one film).
+    Scenery is slowed to fill the shot, never below `floor`; a clip with its own sound, or one marked "real_speed" (a person
+    speaking), keeps its speed. What is still too short is named in the log: cut a longer clip or add a picture."""
+    if d.get("rate"):
+        return
+    if not path or not Path(path).exists():
+        return
+    have = probe(path)[0] - float(d.get("start") or 0) - 0.05
+    need = shot["end"] - shot["start"] + 0.27     # the next shot arrives over this one
+    if have >= need or have <= 0:
+        return
+    rate = 1.0 if d.get("own_audio") or d.get("real_speed") else max(floor, have / need)
+    if rate < 1:
+        d["rate"] = round(rate, 3)
+    short = need - have / rate
+    if short > 0.2:
+        log(f"long: CLIP RUNS OUT at {shot['start']:.1f} s: {Path(path).name} stands still for {short:.1f} s")
+
+
 def build_long(project, script, cfg, preview=False, log=print):
-    if script.get("voice_for_this_video"):   # a made-up synthetic narrator for this video: the sheets must say so (rule 8.9)
-        global VOICE_LINE, HOW_MADE_LINE, SETTINGS_SYNTHETIC
+    global VOICE_LINE, HOW_MADE_LINE, SETTINGS_SYNTHETIC
+    import tts as _t
+    _own = _t.owner_voice()
+    if _own and cfg.get("voice") == _own["voice"]:   # an AI version of the owner's own voice: said plainly, no name (rule 8.9)
+        VOICE_LINE = _own.get("line") or "The narrator is an AI version of the channel owner's own voice, made with their permission."
+        HOW_MADE_LINE = VOICE_LINE + " Script researched and written for this channel. Pictures, clips and documents are real and credited; nothing shown is AI-generated."
+        SETTINGS_SYNTHETIC = "Altered or synthetic content: No (real material, unaltered; the narrator is an AI version of the channel owner's own voice, made with their permission; no other real person is made to say anything)"
+    elif script.get("voice_for_this_video"):   # a made-up synthetic narrator for this video: the sheets must say so (rule 8.9)
         VOICE_LINE = "Narration: a synthetic narrator voice (text-to-speech). It is a made-up voice, not the voice of any real person."
         HOW_MADE_LINE = VOICE_LINE + " Script researched and written for this channel. Pictures, clips and documents are real and credited; nothing shown is AI-generated."
         SETTINGS_SYNTHETIC = "Altered or synthetic content: No (real material, unaltered; the narrator is a made-up synthetic voice, no real person is made to say anything)"
@@ -2919,7 +2997,8 @@ def build_long(project, script, cfg, preview=False, log=print):
     for c in credits:  # every real item shown is listed in the project's source file (AVOID_BRIEF check 12)
         footage.log_source(project, c, 'clip' if str(c.get('media_url') or '').lower().endswith(VIDEO_EXT) else 'picture or page')
     model = (script.get("music") or {}).get("model") or ("chaptered" if any(sc.get("chapter") for sc in scenes) and dur > 900 else "collage")
-    arep = mix_audio(wav, timeline, shots, scenes, job / "audio.m4a", work, model=model, seed=int(hashlib.md5(slug.encode()).hexdigest()[:6], 16) % 9973, log=log, style=(script.get("music") or {}).get("style"), plan=script.get("music"))
+    t_cues = {sc["id"]: [tl["start"], tl["voice_end"]] for sc, tl in zip(scenes, timeline["scenes"]) if sc.get("section") == "opening"} if part.get("trailer_component") and op_end > 2 else None
+    arep = mix_audio(wav, timeline, shots, scenes, job / "audio.m4a", work, trailer_cues=t_cues, model=model, seed=int(hashlib.md5(slug.encode()).hexdigest()[:6], 16) % 9973, log=log, style=(script.get("music") or {}).get("style"), plan=script.get("music"))
     report["sound"] = arep
     log(f"long: sound: music lift {arep['music_lift_body_db']} dB in the body, {arep['gaps_filled_by_clip_sound']} of {arep['gaps_over_1_2s']} gaps carry clip sound, {arep['effects']} effects")
     (out / f"LONGFORM_CHECKS{sfx_}.json").write_text(json.dumps(report, indent=1))
@@ -2929,6 +3008,7 @@ def build_long(project, script, cfg, preview=False, log=print):
         chunks = []
     video = out / f"LONG_{slug}{sfx_}.mp4"
     render.Captions({"duration": dur, "scenes": [{"index": 0, "start": 0, "end": dur, "words": words}]}, "long", 1920, 1080).srt(video.with_suffix(".srt"))
+    tidy_srt(video.with_suffix(".srt"))
     # a video that closes on its end card (channel mark, like / share / subscribe) needs no second logo after it
     ends_on_card = bool(shots) and shots[-1]["kind"] == "endcard"
     end_logo = round(dur, 2) if part.get("end_logo", not ends_on_card) else None
@@ -2937,6 +3017,10 @@ def build_long(project, script, cfg, preview=False, log=print):
     props = {"fps": FPS, "width": 1920, "height": 1080, "duration": round(total, 3), "audio": f"jobs/{slug}/audio.m4a",
              "title": part.get("title") or script["title"], "theme": look, "brandTheme": cfg.get("theme", "news"),
              "shots": clean, "captions": chunks, "bugFrom": round(op_end, 2), "endLogoAt": end_logo}
+    if part.get("trailer_component") and op_end > 2:   # a hand-written trailer (docs/TRAILER.md) covers the opening, timed by the real narration
+        props["trailer"] = {"component": part["trailer_component"], "total": round(op_end, 3),
+                            "cues": t_cues}
+        props["captions"] = [c for c in chunks if c.get("start", c.get("s", 0)) >= op_end - 0.05]
     off = caption_off(shots, words)
     if off:
         props["noCaptions"] = off
@@ -2988,6 +3072,12 @@ def build_long(project, script, cfg, preview=False, log=print):
         log(f"long: no \"tags\" in the script; TAGS built from the title and chapters: {tags}. Rule 8.5 wants the misspelled names first: add \"tags\" to script.json.")
     hts = sheet_hashtags(part.get("hashtags") or script.get("hashtags") or [], tags)   # the person or company, the topic, the channel (rule 8.6)
     desc.append(" ".join(hts))
+    if script.get("sources"):
+        desc, cut = fit_sources(desc, script["sources"])
+        if cut:
+            full_src = out / f"SOURCES_LONG_{slug}{sfx_}.txt"
+            full_src.write_text("\n".join(dict.fromkeys(str(x) for x in script["sources"])) + "\n")
+            log(f"long: note: {cut} source links left out of the description to stay under 5,000 characters; the full list is output/{full_src.name}")
     thumb = out / "thumbnail_long.png"
     meta = {"title": title, "description": "\n".join(desc).strip(), "tags": tags, "category": cfg.get("category", "Education"), "made_for_kids": False,
             "altered_or_synthetic_content": bool(part.get("synthetic_disclosure", False)), "ai_images_used": 0, "video_file": video.name,

@@ -12,7 +12,13 @@ import argparse, hashlib, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import compliance, media, motion, music, render, tts, qa, longform  # noqa: E402
+import compliance, media, music, render, tts, qa, longform  # noqa: E402
+try:
+    import motion  # noqa: E402
+except ImportError:  # the older map-and-panel engine is not in this repo; the collage engine (tools/longform.py) does not use it
+    class motion:  # noqa: N801
+        EXTRA_CREDITS = []
+        available = staticmethod(lambda: False)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -346,8 +352,12 @@ def main():
         # the owner chose another narrator for this one video (2026-12-24); the channel file's locked voice is unchanged.
         # Only a made-up voice whose reference clip is in assets/voices/ is accepted; never a real person's.
         vv = script["voice_for_this_video"]
-        if not (vv.startswith("cb:nc_") and (ROOT / "assets/voices" / (vv[3:] + ".wav")).exists()):
-            sys.exit(f"voice_for_this_video {vv!r} is not a made-up narrator voice in assets/voices/ (cb:nc_*)")
+        import tts as _t
+        own = _t.owner_voice()
+        if own and vv == own["voice"]:
+            print(f"[voice] {vv} is an AI version of the channel owner's own voice; their written permission is on file (config/owner_voice.local.json)")
+        elif not (vv.startswith("cb:nc_") and (ROOT / "assets/voices" / (vv[3:] + ".wav")).exists()):
+            sys.exit(f"voice_for_this_video {vv!r} is neither a made-up narrator voice in assets/voices/ (cb:nc_*) nor the owner's own voice with their permission on file")
         print(f"[voice] this video is narrated by {vv} (owner's choice for this video); channel voice stays {cfg['voice']}")
         cfg = dict(cfg, voice=vv)
     if cfg.get("paused") and not os.environ.get("ALLOW_PAUSED_CHANNEL"):

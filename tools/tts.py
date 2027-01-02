@@ -222,6 +222,17 @@ def narrate(scenes, out_wav, voice="bm_george", speed=1.0, sentence_gap=0.28, sc
 ENGINE_SPELLING = {}  # add a name after testing it by speech-to-text
 
 
+def owner_voice():
+    """The channel owner's own voice copy, or None. It exists only where config/owner_voice.local.json (never in git)
+    names the voice id (cb:owner_*) and holds the owner's written permission. No other real person's voice is ever used."""
+    p = ROOT / "config/owner_voice.local.json"
+    if not p.exists():
+        return None
+    c = json.loads(p.read_text())
+    ok = str(c.get("voice", "")).startswith("cb:owner_") and str(c.get("permission", "")).strip()
+    return c if ok else None
+
+
 def engine_text(text, voice):
     if not str(voice).startswith("cb:nc_"):
         return text
@@ -316,6 +327,10 @@ def sheet_parts(scenes, flat, voice, parts_dir, align=True, log=print, progress=
         if not ok and not (parts_dir / f"raw_{raw}.wav").exists():
             need.setdefault(raw, k)
     total, reused = len(flat), sum(fin_ok)
+    if str(voice).startswith("cb:owner_") and need:
+        # the owner's voice copy is made by its own checked recipe (tools/owner_voice_parts.py); the plain engine never stands in for it
+        miss = [flat[k][1] for k in need.values()]
+        raise RuntimeError(f"[owner voice] {len(miss)} sentence(s) are not read yet in the owner's voice; read them and run tools/owner_voice_parts.py. First: \"{miss[0][:80]}\"")
     t0 = time.time()
     state = {"sentences": total, "reused": reused, "to_speak": len(need), "spoken": 0, "retries": 0, "status": "speaking" if need else "assembling"}
 
@@ -473,7 +488,14 @@ def narrate_sheet(scenes, out_wav, voice="cb:am_michael", align=True, parts_dir=
                     d = len(a) / SR
                     words += align_words(a, sent, t) if align else word_timings(sent, t, d)
                 if sc.get("fx"):
-                    a = _fx(a, sc["fx"], float(sc.get("fx_semitones", 0.0)), float(sc.get("fx_formant", 1.0)))
+                    q = (sc["fx"], float(sc.get("fx_semitones", 0.0)), float(sc.get("fx_formant", 1.0)))
+                    fxp = Path(parts_dir) / f"fx_{hashlib.md5(a.tobytes() + repr(q).encode()).hexdigest()[:16]}.wav" if parts_dir is not None else None  # a changed pause must not finish every sentence again
+                    if fxp is not None and fxp.exists():
+                        a = _read_part(fxp)
+                    else:
+                        a = _fx(a, *q)
+                        if fxp is not None:
+                            _save_atomic(fxp, a)
                 chunks.append(a); spans.append([round(t, 3), round(t + d, 3)]); t += d; voice_end = t
                 silence(sgap)
         if paras:

@@ -43,7 +43,7 @@ say_step "3/6 Creating private Python 3.12 environment in .venv"
 "$UV" pip install --python .venv/bin/python -q -U \
   yt-dlp pillow numpy requests soundfile kokoro-onnx edge-tts \
   google-api-python-client google-auth-oauthlib google-auth-httplib2 \
-  "rembg[cpu]" faster-whisper scikit-learn scipy
+  "rembg[cpu]" faster-whisper praat-parselmouth scikit-learn scipy
 .venv/bin/python -c "import yt_dlp, kokoro_onnx, PIL, numpy; print('python packages ok, yt-dlp', yt_dlp.version.__version__)"
 
 say_step "4/6 Downloading Kokoro voice model (~350 MB, once)"
