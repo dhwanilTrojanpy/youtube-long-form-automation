@@ -108,3 +108,14 @@ deploy/run_job.sh demo -- bash -c 'echo hello; exit 3'      # should email "[ALE
 ## Your own timetable
 
 Copy `deploy/crontab.example` to `deploy/crontab.local` and change the times and jobs; `deploy/install_cron.sh` installs the local file when it exists. Git ignores it, and `deploy/*.local.md` too, which is the place for your own standing instructions to the scheduled runs (`deploy/run_agent.sh "read deploy/WEEK_PLAN.local.md, job <name>"`). The comment line above each job becomes its description in the calendar. Set the server clock to your own time zone first: `sudo timedatectl set-timezone <Area/City>` and `sudo systemctl restart cron`.
+
+## Up to date before every run, and lessons after it
+
+- `deploy/pull_first.sh` runs at the start of every job that `run_job.sh` starts. It fetches this repo from GitHub
+  and fast-forwards to it, but only when no other job is running here, only after the new code has compiled and
+  passed the tests in a scratch copy, and never over local work. If GitHub cannot be reached, or the new code fails
+  its check, the job runs on the last good local version. One line per run goes to `logs/cron/pull_first.log`.
+- `docs/LEARNINGS.md` is read by the agent at the start of each run and added to at the end, when there is a real
+  lesson (`deploy/AGENT_BRIEF.md`, "The lessons file").
+- `deploy/after_job.local` is your own optional script (git ignores it). `run_job.sh` runs it after each job with the
+  job's name and exit code. Use it, for example, to commit the day's new lessons.

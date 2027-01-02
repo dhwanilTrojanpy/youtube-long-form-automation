@@ -10,6 +10,8 @@
 # - --short-first (for a heavy job on a machine that also makes the daily Short): the job waits until the Short is
 #   queued or its cut-off hour has passed, and gives way if a Short starts later (tools/short_first.py). The wait
 #   happens before the time limit starts and is not a failure.
+# - Before it starts, the repo is brought up to date with GitHub when that is safe (deploy/pull_first.sh), and after
+#   it ends your own optional script deploy/after_job.local is run, for example to commit the day's lessons.
 # - If a calendar is set up (tools/calendar_sync.py), the run shows there as RUNNING, then PASSED or FAILED.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -48,6 +50,8 @@ if [ "$SHORT_FIRST" = 1 ] && [ -f tools/short_first.py ]; then
   set -- "$PY" tools/short_first.py run -- "$@"
 fi
 
+[ -x deploy/pull_first.sh ] && deploy/pull_first.sh "$NAME"
+
 echo "$(date -Is) [$NAME] start: $*" >> "$LOG"
 "$PY" tools/calendar_sync.py job-start "$NAME" >> "$LOG" 2>&1 || true
 START=$(date +%s)
@@ -56,6 +60,7 @@ CODE=$?
 MIN=$(( ($(date +%s) - START) / 60 ))
 echo "$(date -Is) [$NAME] exit $CODE after ${MIN} min" >> "$LOG"
 "$PY" tools/calendar_sync.py job-end "$NAME" "$CODE" "$ROOT/$LOG" >> "$LOG" 2>&1 || true
+[ -x deploy/after_job.local ] && deploy/after_job.local "$NAME" "$CODE" >> "$LOG" 2>&1
 
 if [ $CODE -ne 0 ]; then
   WHY="exit code $CODE"; [ $CODE -eq 124 ] || [ $CODE -eq 137 ] && WHY="stopped after the ${HOURS} hour limit"
