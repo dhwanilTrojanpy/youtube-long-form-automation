@@ -50,6 +50,13 @@ few summary lines.
 The file is public: no video title, topic, link, channel or person's name, no private path and no raw channel
 numbers. Add nothing on a day without a real lesson. Do not commit it yourself.
 
+**A craft lesson also changes the prompt.** In the same run, make the matching small change in the skill, agent or rule
+file that the step reads (for example `skills/<name>/SKILL.md` or `docs/rules/<file>.md`). Mark weak evidence as
+`TEST (from <date>)` with what will be checked and when. Run the tests (`for t in tests/test_*.py; do .venv/bin/python
+"$t" || echo FAIL; done`); if one fails, put the file back with `git checkout -- <file>`. Then add one line to
+`logs/prompt_changes.tsv`: the file, a tab, and what changed and which lesson led to it. That line becomes the
+commit message. Do not commit it yourself.
+
 A lesson may change craft: how a topic is chosen, a hook, pacing, pictures, a cover, sound. It never changes the
 owner's approval, a pass mark, a fact, rights, privacy or voice rule, a sign-in or the timetable. Those change only
 on the owner's own words.
