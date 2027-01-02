@@ -7,6 +7,11 @@ was learned, the evidence behind it, and what it changed. Evidence is graded: **
 Nothing here names a video, a topic or a channel. The working notes with those details stay on the machine that makes
 the videos.
 
+## 2026-12-30
+
+- **No upload without an approval record for the exact file.** Changed: the uploader compares the file's hash with
+  the owner's recorded yes and refuses otherwise.
+
 ## 2026-12-29
 
 - **A first draft is wrong more often than it feels.** A fact check found 23 wrong lines in one first draft. The
