@@ -7,6 +7,11 @@ was learned, the evidence behind it, and what it changed. Evidence is graded: **
 Nothing here names a video, a topic or a channel. The working notes with those details stay on the machine that makes
 the videos.
 
+## 2026-12-31
+
+- **A weekday with no Short must not hold up the long build.** The "Short first" rule waited for a Short on a day
+  when none is made. Changed: it follows the posting days.
+
 ## 2026-12-30
 
 - **What a fact checker blocks most:** words added inside a quote, an order of speakers or a reply nobody reported,
