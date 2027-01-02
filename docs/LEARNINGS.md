@@ -7,6 +7,11 @@ was learned, the evidence behind it, and what it changed. Evidence is graded: **
 Nothing here names a video, a topic or a channel. The working notes with those details stay on the machine that makes
 the videos.
 
+## 2027-01-01
+
+- **A library track that carries the opening must be credited like any other.** Changed: the description builder now
+  credits it by name and licence and no longer calls the opening music the channel's own.
+
 ## 2026-12-31
 
 - **Date a news report by the agency's own dateline, never by a reprint.** A reprint carried the next day's date; the
