@@ -115,6 +115,8 @@ Copy `deploy/crontab.example` to `deploy/crontab.local` and change the times and
   and fast-forwards to it, but only when no other job is running here, only after the new code has compiled and
   passed the tests in a scratch copy, and never over local work. If GitHub cannot be reached, or the new code fails
   its check, the job runs on the last good local version. One line per run goes to `logs/cron/pull_first.log`.
+- `deploy/sync_skills.sh` runs next. The agent loads skills and seats from `.claude/`, which git ignores, so this
+  copies `skills/` and `agents/` there whenever they differ. Without it a changed prompt is not the prompt that runs.
 - `docs/LEARNINGS.md` is read by the agent at the start of each run and added to at the end, when there is a real
   lesson (`deploy/AGENT_BRIEF.md`, "The lessons file").
 - `deploy/after_job.local` is your own optional script (git ignores it). `run_job.sh` runs it after each job with the

@@ -51,6 +51,7 @@ if [ "$SHORT_FIRST" = 1 ] && [ -f tools/short_first.py ]; then
 fi
 
 [ -x deploy/pull_first.sh ] && deploy/pull_first.sh "$NAME"
+[ -x deploy/sync_skills.sh ] && deploy/sync_skills.sh >> "$LOG" 2>&1
 
 echo "$(date -Is) [$NAME] start: $*" >> "$LOG"
 "$PY" tools/calendar_sync.py job-start "$NAME" >> "$LOG" 2>&1 || true
